@@ -22,6 +22,7 @@ npx expo start
 ## 商店上架
 
 截圖、主視覺圖與文案都在 [store/listing.md](store/listing.md)。
+上架國外用的英文版文案在 [store/listing.en.md](store/listing.en.md)，英文截圖與主視覺圖在 `store/ios/en/` 和 `store/android/en/`。
 
 ## 打包成 iPhone App（EAS Build）
 
