@@ -155,10 +155,14 @@ const DICE = [
   { label: '硬幣', sides: 2 },
 ];
 
+function rollDie(sides: number) {
+  return 1 + Math.floor(Math.random() * sides);
+}
+
 export function DiceSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
   const [result, setResult] = useState<{ label: string; text: string } | null>(null);
   const roll = (label: string, sides: number) => {
-    const n = 1 + Math.floor(Math.random() * sides);
+    const n = rollDie(sides);
     setResult({ label, text: sides === 2 ? (n === 1 ? '正面' : '反面') : String(n) });
   };
   return (

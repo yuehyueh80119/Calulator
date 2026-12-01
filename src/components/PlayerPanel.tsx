@@ -185,5 +185,5 @@ const styles = StyleSheet.create({
   levelNum: { fontFamily: FONT.numeral, fontSize: 13, color: C.ink },
   pips: { flexDirection: 'row', gap: 4 },
   pip: { width: 7, height: 7, borderWidth: 1, borderColor: C.goldDim, transform: [{ rotate: '45deg' }] },
-  dim: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(5,5,8,0.62)' },
+  dim: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(5,5,8,0.78)' },
 });

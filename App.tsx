@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useKeepAwake } from 'expo-keep-awake';
 import * as Haptics from 'expo-haptics';
@@ -13,7 +13,6 @@ import RollFace from './src/components/RollFace';
 import { DiceSheet, HelpSheet, HistorySheet, SettingsSheet, openCardSearch } from './src/components/Sheets';
 import { DEFAULT_STATE, loadState, saveState } from './src/storage';
 import { GameState, HistoryEntry, Player, Settings } from './src/types';
-import Icon, { IconName } from './src/components/Icon';
 import { C } from './src/theme';
 
 const COMMIT_DELAY = 1800;
@@ -249,6 +248,18 @@ function Main() {
                 { label: '說明', onPress: () => openSheet('help') },
                 { label: '復原', onPress: undo },
               ]}
+              tools={[
+                { icon: 'dice', label: '骰子', onPress: () => openSheet('dice') },
+                { icon: 'history', label: '紀錄', onPress: () => openSheet('history') },
+                {
+                  icon: 'search',
+                  label: '卡牌搜尋',
+                  onPress: () => {
+                    setMenuOpen(false);
+                    openCardSearch();
+                  },
+                },
+              ]}
             />
           )}
           <HexButton
@@ -266,20 +277,6 @@ function Main() {
           />
         </View>
 
-        {menuOpen && (
-          <View style={styles.toolbar}>
-            <ToolButton icon="dice" label="骰子" onPress={() => openSheet('dice')} />
-            <ToolButton icon="history" label="紀錄" onPress={() => openSheet('history')} />
-            <ToolButton
-              icon="search"
-              label="卡牌搜尋"
-              onPress={() => {
-                setMenuOpen(false);
-                openCardSearch();
-              }}
-            />
-          </View>
-        )}
       </View>
 
       <SettingsSheet
@@ -302,42 +299,10 @@ function Main() {
   );
 }
 
-function ToolButton({ icon, label, onPress }: { icon: IconName; label: string; onPress: () => void }) {
-  return (
-    <Pressable onPress={onPress} style={({ pressed }) => [styles.toolBtn, pressed && styles.toolBtnPressed]}>
-      <Icon name={icon} size={17} color={C.gold} />
-      <Text style={styles.toolLabel}>{label}</Text>
-    </Pressable>
-  );
-}
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: C.bg, paddingHorizontal: 8 },
   board: { flex: 1, gap: 10 },
   slot: { flex: 1 },
   centerLayer: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
-  toolbar: {
-    position: 'absolute',
-    left: 10,
-    right: 10,
-    bottom: 10,
-    flexDirection: 'row',
-    gap: 8,
-    padding: 8,
-    backgroundColor: 'rgba(16,16,21,0.97)',
-    borderRadius: 24,
-    borderWidth: 1,
-    borderColor: C.goldLine,
-  },
-  toolBtn: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    borderRadius: 18,
-    paddingVertical: 12,
-  },
-  toolBtnPressed: { backgroundColor: 'rgba(217,188,126,0.12)' },
-  toolLabel: { color: C.ink, fontSize: 14, fontWeight: '600', letterSpacing: 1.5 },
 });

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { LayoutChangeEvent, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { C, FONT } from '../theme';
@@ -11,19 +11,20 @@ interface Props {
   flipped: boolean;
 }
 
+function makeSparks() {
+  return Array.from({ length: 26 }, () => ({
+    left: `${4 + Math.random() * 90}%` as const,
+    top: `${4 + Math.random() * 88}%` as const,
+    size: 8 + Math.random() * 16,
+    opacity: 0.25 + Math.random() * 0.6,
+  }));
+}
+
+const SPARKS = makeSparks();
+
 /** Panel face shown while rolling for who goes first. The winner's side lights up in gold. */
 export default function RollFace({ id, value, winner, settled, flipped }: Props) {
   const [size, setSize] = useState({ w: 300, h: 300 });
-  const sparks = useMemo(
-    () =>
-      Array.from({ length: 26 }, () => ({
-        left: `${4 + Math.random() * 90}%` as const,
-        top: `${4 + Math.random() * 88}%` as const,
-        size: 8 + Math.random() * 16,
-        opacity: 0.25 + Math.random() * 0.6,
-      })),
-    [],
-  );
   const showWin = winner && settled;
   const fontSize = Math.min(size.h * 0.5, size.w * 0.45);
 
@@ -48,7 +49,7 @@ export default function RollFace({ id, value, winner, settled, flipped }: Props)
             <Rect x="0" y="0" width="100%" height="100%" fill={`url(#win-${id})`} />
             <Rect x="0" y="0" width="100%" height="100%" fill={`url(#winGlow-${id})`} />
           </Svg>
-          {sparks.map((s, i) => (
+          {SPARKS.map((s, i) => (
             <Text
               key={i}
               style={{ position: 'absolute', left: s.left, top: s.top, fontSize: s.size, color: '#F6E3B0', opacity: s.opacity }}
