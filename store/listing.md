@@ -87,7 +87,7 @@ Life Sigil,刻印,計血器,計血,生命值,傷害,卡牌,TCG,集換式卡牌,�
 **其他必填**
 - 隱私權政策網址：`https://yuehyueh80119.github.io/Calulator/privacy.html`
 - 支援網址：`https://yuehyueh80119.github.io/Calulator/`
-- 版權：`2026 <你的名字或團隊名稱>`
+- 版權：`2026 Life Sigil`
 
 ---
 
