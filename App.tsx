@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { BackHandler, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useKeepAwake } from 'expo-keep-awake';
 import * as Haptics from 'expo-haptics';
@@ -51,6 +51,7 @@ function Main() {
   const [sheet, setSheet] = useState<SheetName>(null);
   const [sheetFlipped, setSheetFlipped] = useState(false);
   const [roll, setRoll] = useState<RollState | null>(null);
+  const rollTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const [deltas, setDeltas] = useState<[number, number]>([0, 0]);
   const [resetKey, setResetKey] = useState(0);
   const [countDown, setCountDown] = useState<[number, number] | null>(null);
@@ -73,6 +74,24 @@ function Main() {
   useEffect(() => {
     if (loaded) saveState(state);
   }, [state, loaded]);
+
+  // Android back button: close the centre menu / roll screen instead of leaving the app.
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (menuOpen) {
+        setMenuOpen(false);
+        return true;
+      }
+      if (roll) {
+        if (rollTimer.current) clearInterval(rollTimer.current);
+        rollTimer.current = null;
+        setRoll(null);
+        return true;
+      }
+      return false;
+    });
+    return () => sub.remove();
+  }, [menuOpen, roll]);
 
   const pushHistory = useCallback((entry: Omit<HistoryEntry, 'id' | 't'>) => {
     setState((s) => ({
@@ -199,7 +218,6 @@ function Main() {
     });
   };
 
-  const rollTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const rollFirst = () => {
     setMenuOpen(false);
     const d20 = () => 1 + Math.floor(Math.random() * 20);

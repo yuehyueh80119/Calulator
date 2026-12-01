@@ -38,3 +38,13 @@ npx eas-cli@latest submit -p ios --latest # 上傳到 App Store Connect / TestFl
 npx eas-cli@latest device:create          # 用 iPhone 開啟產生的連結，註冊裝置
 npx eas-cli@latest build -p ios --profile preview      # 完成後用 iPhone 掃 QR code 安裝
 ```
+
+## Android 測試安裝
+
+最快：Android 手機安裝 **Expo Go**，電腦執行 `npx expo start`，用 Expo Go 掃 QR code。
+
+直接安裝 APK（只需要免費的 Expo 帳號，不用 Google 開發者帳號）：
+```bash
+npx eas-cli@latest build -p android --profile preview
+```
+打包完成後用 Android 手機打開下載連結（或掃 QR code）安裝 APK。手機需允許「安裝不明來源的應用程式」。

@@ -87,6 +87,7 @@ export default function HandPicker({ onResult }: { onResult?: (text: string) => 
               <Pressable
                 key={n}
                 disabled={disabled}
+                accessibilityLabel={`選 ${n} 張`}
                 onPress={() => {
                   setCount(n);
                   setPicked([]);

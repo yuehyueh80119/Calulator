@@ -37,7 +37,14 @@ export default function Sheet({ visible, title, onClose, children, right }: Prop
   const translateY = slide.interpolate({ inputRange: [0, 1], outputRange: [400, 0] });
 
   return (
-    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
+    <Modal
+      visible={visible}
+      transparent
+      animationType="fade"
+      onRequestClose={onClose}
+      statusBarTranslucent
+      navigationBarTranslucent
+    >
       <View style={[styles.backdrop, flipped && styles.flipped]}>
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
         <Animated.View style={[styles.sheet, { paddingBottom: edgeInset + 20, transform: [{ translateY }] }]}>
