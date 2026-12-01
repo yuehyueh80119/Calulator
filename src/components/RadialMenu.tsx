@@ -18,10 +18,10 @@ interface Props {
   tools: ToolItem[];
 }
 
-// Inner arc: round tool buttons. Outer arc: menu pills, spread to fit the screen width.
-const INNER = { r: 78, angles: [145, 90, 35] };
-const PILL_W = 92;
-const PILL_H = 38;
+// Inner arc: round tool buttons. Outer arc: the main actions as pills.
+const INNER = { r: 92, angles: [155, 113, 67, 25] };
+const PILL_W = 116;
+const PILL_H = 40;
 const TOOL = 58;
 
 /**
@@ -52,14 +52,9 @@ export default function RadialMenu({ items, tools }: Props) {
 
 function Fan({ items, tools, progress, flipped }: Props & { progress: Animated.Value; flipped: boolean }) {
   const { width } = useWindowDimensions();
-  const outerX = Math.min(width / 2 - 12, 190) - PILL_W / 2;
-  const outer = [
-    { x: -outerX, y: 100 },
-    { x: -outerX * 0.62, y: 160 },
-    { x: 0, y: 200 },
-    { x: outerX * 0.62, y: 160 },
-    { x: outerX, y: 100 },
-  ];
+  // Pills sit below the inner ring, spread apart but kept on screen.
+  const pillX = Math.min(width / 2 - 12 - PILL_W / 2, 74);
+  const outer = items.length === 1 ? [{ x: 0, y: 182 }] : [{ x: -pillX, y: 182 }, { x: pillX, y: 182 }];
   const place = (x: number, y: number) => ({
     opacity: progress.interpolate({ inputRange: [0, 0.6, 1], outputRange: [0, 1, 1] }),
     transform: [
@@ -123,7 +118,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  label: { fontSize: 13, fontWeight: '600', letterSpacing: 1.5, color: C.ink },
+  label: { fontSize: 14, fontWeight: '600', letterSpacing: 1.5, color: C.ink },
   toolWrap: { position: 'absolute', left: -TOOL / 2, top: -TOOL / 2, width: TOOL, height: TOOL },
   tool: {
     flex: 1,

@@ -10,7 +10,7 @@ import PlayerPanel from './src/components/PlayerPanel';
 import CenterButton from './src/components/CenterButton';
 import RadialMenu from './src/components/RadialMenu';
 import RollFace from './src/components/RollFace';
-import { DiceSheet, HandSheet, HelpSheet, HistorySheet, SettingsSheet, openCardSearch } from './src/components/Sheets';
+import { HandSheet, HelpSheet, HistorySheet, SettingsSheet } from './src/components/Sheets';
 import { SheetFlipContext } from './src/components/Sheet';
 import { DEFAULT_STATE, loadState, saveState } from './src/storage';
 import { GameState, HistoryEntry, Player, Settings } from './src/types';
@@ -19,7 +19,7 @@ import { C } from './src/theme';
 const COMMIT_DELAY = 1800;
 const MAX_HISTORY = 300;
 
-type SheetName = 'settings' | 'history' | 'dice' | 'help' | 'hand' | null;
+type SheetName = 'settings' | 'history' | 'help' | 'hand' | null;
 interface RollState {
   values: [number, number];
   settled: boolean;
@@ -240,21 +240,12 @@ function Main() {
               items={[
                 { label: '重新開始', onPress: restart },
                 { label: '擲骰定先手', onPress: rollFirst },
-                { label: '設定', onPress: (flipped) => openSheet('settings', flipped) },
-                { label: '說明', onPress: (flipped) => openSheet('help', flipped) },
-                { label: '復原', onPress: undo },
               ]}
               tools={[
-                { icon: 'dice', label: '骰子', onPress: (flipped) => openSheet('dice', flipped) },
                 { icon: 'history', label: '紀錄', onPress: (flipped) => openSheet('history', flipped) },
-                {
-                  icon: 'search',
-                  label: '卡牌搜尋',
-                  onPress: () => {
-                    setMenuOpen(false);
-                    openCardSearch();
-                  },
-                },
+                { icon: 'settings', label: '設定', onPress: (flipped) => openSheet('settings', flipped) },
+                { icon: 'help', label: '說明', onPress: (flipped) => openSheet('help', flipped) },
+                { icon: 'undo', label: '復原', onPress: undo },
               ]}
             />
           )}
@@ -289,11 +280,6 @@ function Main() {
           history={state.history}
           players={state.players}
           onClear={() => setState((s) => ({ ...s, history: [] }))}
-        />
-        <DiceSheet
-          visible={sheet === 'dice'}
-          onClose={() => setSheet(null)}
-          onLog={(text) => pushHistory({ text })}
         />
         <HelpSheet visible={sheet === 'help'} onClose={() => setSheet(null)} />
         <HandSheet
