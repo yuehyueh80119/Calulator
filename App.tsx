@@ -52,6 +52,9 @@ function Main() {
   const [sheetFlipped, setSheetFlipped] = useState(false);
   const [roll, setRoll] = useState<RollState | null>(null);
   const [deltas, setDeltas] = useState<[number, number]>([0, 0]);
+  const [resetKey, setResetKey] = useState(0);
+  const [countDown, setCountDown] = useState<[number, number] | null>(null);
+  const countTimer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const stateRef = useRef(state);
   stateRef.current = state;
@@ -111,6 +114,11 @@ function Main() {
 
   const step = useCallback(
     (i: number, amount: number) => {
+      if (countTimer.current) {
+        clearInterval(countTimer.current);
+        countTimer.current = null;
+        setCountDown(null);
+      }
       const s = stateRef.current;
       const current = s.players[i].value;
       const next = s.settings.mode === 'damage' ? Math.max(0, current + amount) : current + amount;
@@ -140,17 +148,40 @@ function Main() {
 
   const setSettings = (patch: Partial<Settings>) => setState((s) => ({ ...s, settings: { ...s.settings, ...patch } }));
 
+  const stopCountDown = () => {
+    if (countTimer.current) clearInterval(countTimer.current);
+    countTimer.current = null;
+    setCountDown(null);
+  };
+
   const restart = () => {
     flushAll();
     setMenuOpen(false);
-    setState((s) => {
-      const start = s.settings.mode === 'damage' ? 0 : s.settings.startLife;
-      return {
-        ...s,
-        players: s.players.map((p) => ({ ...p, value: start, level: 0 })),
-        history: [...s.history, { id: newId(), t: Date.now(), text: '—— 新對局 ——' }].slice(-MAX_HISTORY),
-      };
-    });
+    const s = stateRef.current;
+    const start = s.settings.mode === 'damage' ? 0 : s.settings.startLife;
+    const from = s.players.map((p) => p.value) as [number, number];
+    setState((prev) => ({
+      ...prev,
+      players: prev.players.map((p) => ({ ...p, value: start, level: 0 })),
+      history: [...prev.history, { id: newId(), t: Date.now(), text: '—— 新對局 ——' }].slice(-MAX_HISTORY),
+    }));
+
+    // Rewind animation: both numbers count back to the start value, with a shimmer and a bounce.
+    setResetKey((k) => k + 1);
+    if (countTimer.current) clearInterval(countTimer.current);
+    const TICKS = 14;
+    let tick = 0;
+    setCountDown(from);
+    countTimer.current = setInterval(() => {
+      tick++;
+      const t = 1 - Math.pow(1 - tick / TICKS, 3); // ease-out
+      setCountDown(from.map((f) => Math.round(f + (start - f) * t)) as [number, number]);
+      if (tick >= TICKS) {
+        stopCountDown();
+        if (stateRef.current.settings.haptics && Platform.OS !== 'web')
+          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
+      }
+    }, 36);
   };
 
   const undo = () => {
@@ -226,6 +257,8 @@ function Main() {
                 subtitle={subtitle}
                 onStep={(n) => step(i, n)}
                 onPickCards={() => openSheet('hand', i === 0)}
+                displayValue={countDown?.[i]}
+                resetKey={resetKey}
               />
             )}
           </View>

@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { LayoutChangeEvent, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Animated, Easing, LayoutChangeEvent, Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { Player } from '../types';
 import { C, FONT, alpha, shade } from '../theme';
@@ -14,6 +14,10 @@ interface Props {
   subtitle?: string;
   onStep: (amount: number) => void;
   onPickCards: () => void;
+  /** Value to show instead of player.value (used while the restart count-down animates). */
+  displayValue?: number;
+  /** Bumped on every restart to play the shimmer + bounce. */
+  resetKey: number;
 }
 
 const HOLD_DELAY = 400;
@@ -23,10 +27,40 @@ const isDefaultName = (name: string) => /^\s*(玩家\s*\d+)?\s*$/.test(name);
 const HOLD_INTERVAL = 90;
 
 /** One half of the screen. Left side = −1, right side = +1 (from the owner's view). Hold to repeat. */
-export default function PlayerPanel({ id, player, flipped, dimmed, delta, subtitle, onStep, onPickCards }: Props) {
+export default function PlayerPanel({
+  id,
+  player,
+  flipped,
+  dimmed,
+  delta,
+  subtitle,
+  onStep,
+  onPickCards,
+  displayValue,
+  resetKey,
+}: Props) {
   const [size, setSize] = useState({ w: 300, h: 300 });
+  const [sweep] = useState(() => new Animated.Value(0));
+  const [pulse] = useState(() => new Animated.Value(1));
   const accent = player.color;
-  const digits = String(player.value).length;
+  const shown = displayValue ?? player.value;
+  const digits = String(shown).length;
+
+  useEffect(() => {
+    if (!resetKey) return;
+    sweep.setValue(0);
+    pulse.setValue(1);
+    Animated.parallel([
+      Animated.timing(sweep, { toValue: 1, duration: 750, easing: Easing.inOut(Easing.cubic), useNativeDriver: true }),
+      Animated.sequence([
+        Animated.delay(520),
+        Animated.timing(pulse, { toValue: 1.14, duration: 110, easing: Easing.out(Easing.quad), useNativeDriver: true }),
+        Animated.spring(pulse, { toValue: 1, friction: 4, tension: 120, useNativeDriver: true }),
+      ]),
+    ]).start();
+  }, [resetKey, sweep, pulse]);
+
+  const bandW = size.w * 0.55;
   const fontSize = Math.min(size.h * 0.5, size.w * (digits > 2 ? 0.3 : digits > 1 ? 0.42 : 0.5));
 
   return (
@@ -50,6 +84,34 @@ export default function PlayerPanel({ id, player, flipped, dimmed, delta, subtit
       </Svg>
       <View style={[styles.frame, { borderColor: alpha(accent, 0.35) }]} pointerEvents="none" />
 
+      <Animated.View
+        pointerEvents="none"
+        style={[
+          styles.sweep,
+          {
+            width: bandW,
+            opacity: sweep.interpolate({ inputRange: [0, 0.1, 0.85, 1], outputRange: [0, 1, 1, 0] }),
+            transform: [
+              { translateX: sweep.interpolate({ inputRange: [0, 1], outputRange: [-bandW * 1.4, size.w + bandW * 0.4] }) },
+              { rotate: '18deg' },
+            ],
+          },
+        ]}
+      >
+        <Svg width="100%" height="100%">
+          <Defs>
+            <LinearGradient id={`sweep-${id}`} x1="0" y1="0" x2="1" y2="0">
+              <Stop offset="0" stopColor="#F2D58E" stopOpacity={0} />
+              <Stop offset="0.4" stopColor="#F2D58E" stopOpacity={0.28} />
+              <Stop offset="0.5" stopColor="#FFF6DD" stopOpacity={0.55} />
+              <Stop offset="0.6" stopColor="#F2D58E" stopOpacity={0.28} />
+              <Stop offset="1" stopColor="#F2D58E" stopOpacity={0} />
+            </LinearGradient>
+          </Defs>
+          <Rect x="0" y="0" width="100%" height="100%" fill={`url(#sweep-${id})`} />
+        </Svg>
+      </Animated.View>
+
       <View style={styles.row}>
         <StepZone sign={-1} onStep={onStep} />
         <StepZone sign={1} onStep={onStep} />
@@ -57,9 +119,12 @@ export default function PlayerPanel({ id, player, flipped, dimmed, delta, subtit
 
       <View style={styles.center} pointerEvents="none">
         {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
-        <Text style={[styles.value, { fontSize, lineHeight: fontSize * 1.08 }]} allowFontScaling={false}>
-          {player.value}
-        </Text>
+        <Animated.Text
+          style={[styles.value, { fontSize, lineHeight: fontSize * 1.08, transform: [{ scale: pulse }] }]}
+          allowFontScaling={false}
+        >
+          {shown}
+        </Animated.Text>
         <View style={[styles.deltaPill, { borderColor: alpha(accent, 0.6), opacity: delta !== 0 ? 1 : 0 }]}>
           <Text style={[styles.delta, { color: C.ink }]}>{delta > 0 ? `+${delta}` : delta || '0'}</Text>
         </View>
@@ -179,5 +244,6 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.22)',
   },
   pickText: { fontSize: 13, fontWeight: '600', letterSpacing: 1.5, color: C.ink },
+  sweep: { position: 'absolute', top: '-25%', height: '150%', left: 0 },
   dim: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(5,5,8,0.78)' },
 });
