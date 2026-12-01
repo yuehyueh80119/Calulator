@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useKeepAwake } from 'expo-keep-awake';
 import * as Haptics from 'expo-haptics';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useFonts, Cinzel_500Medium, Cinzel_700Bold } from '@expo-google-fonts/cinzel';
 
 import PlayerPanel from './src/components/PlayerPanel';
 import HexButton from './src/components/HexButton';
@@ -12,6 +13,8 @@ import RollFace from './src/components/RollFace';
 import { DiceSheet, HelpSheet, HistorySheet, SettingsSheet, openCardSearch } from './src/components/Sheets';
 import { DEFAULT_STATE, loadState, saveState } from './src/storage';
 import { GameState, HistoryEntry, Player, Settings } from './src/types';
+import Icon, { IconName } from './src/components/Icon';
+import { C } from './src/theme';
 
 const COMMIT_DELAY = 1800;
 const MAX_HISTORY = 300;
@@ -40,6 +43,7 @@ function KeepAwake() {
 }
 
 function Main() {
+  const [fontsLoaded, fontError] = useFonts({ Cinzel_500Medium, Cinzel_700Bold });
   const insets = useSafeAreaInsets();
   const [state, setState] = useState<GameState>(DEFAULT_STATE);
   const [loaded, setLoaded] = useState(false);
@@ -203,7 +207,9 @@ function Main() {
     setSheet(name);
   };
 
-  const subtitle = state.settings.mode === 'damage' ? '傷害' : '生命';
+  const subtitle = state.settings.mode === 'damage' ? '傷 害' : '生 命';
+
+  if (!fontsLoaded && !fontError) return <View style={styles.root} />;
 
   return (
     <View style={[styles.root, { paddingTop: insets.top + 6, paddingBottom: insets.bottom + 6 }]}>
@@ -214,9 +220,10 @@ function Main() {
         {[0, 1].map((i) => (
           <View key={i} style={styles.slot}>
             {roll ? (
-              <RollFace value={roll.values[i]} winner={roll.winner === i} settled={roll.settled} flipped={i === 0} />
+              <RollFace id={`r${i}`} value={roll.values[i]} winner={roll.winner === i} settled={roll.settled} flipped={i === 0} />
             ) : (
               <PlayerPanel
+                id={`p${i}`}
                 player={state.players[i]}
                 flipped={i === 0}
                 dimmed={menuOpen}
@@ -261,10 +268,10 @@ function Main() {
 
         {menuOpen && (
           <View style={styles.toolbar}>
-            <ToolButton icon="🎲" label="骰子" onPress={() => openSheet('dice')} />
-            <ToolButton icon="🕘" label="紀錄" onPress={() => openSheet('history')} />
+            <ToolButton icon="dice" label="骰子" onPress={() => openSheet('dice')} />
+            <ToolButton icon="history" label="紀錄" onPress={() => openSheet('history')} />
             <ToolButton
-              icon="🔍"
+              icon="search"
               label="卡牌搜尋"
               onPress={() => {
                 setMenuOpen(false);
@@ -295,41 +302,42 @@ function Main() {
   );
 }
 
-function ToolButton({ icon, label, onPress }: { icon: string; label: string; onPress: () => void }) {
+function ToolButton({ icon, label, onPress }: { icon: IconName; label: string; onPress: () => void }) {
   return (
-    <Pressable onPress={onPress} style={styles.toolBtn}>
-      <Text style={styles.toolIcon}>{icon}</Text>
+    <Pressable onPress={onPress} style={({ pressed }) => [styles.toolBtn, pressed && styles.toolBtnPressed]}>
+      <Icon name={icon} size={17} color={C.gold} />
       <Text style={styles.toolLabel}>{label}</Text>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#000', paddingHorizontal: 6 },
-  board: { flex: 1, gap: 8 },
+  root: { flex: 1, backgroundColor: C.bg, paddingHorizontal: 8 },
+  board: { flex: 1, gap: 10 },
   slot: { flex: 1 },
   centerLayer: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
   toolbar: {
     position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
+    left: 10,
+    right: 10,
+    bottom: 10,
     flexDirection: 'row',
     gap: 8,
-    padding: 10,
-    backgroundColor: 'rgba(240,240,248,0.95)',
-    borderRadius: 22,
+    padding: 8,
+    backgroundColor: 'rgba(16,16,21,0.97)',
+    borderRadius: 24,
+    borderWidth: 1,
+    borderColor: C.goldLine,
   },
   toolBtn: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 6,
-    backgroundColor: '#000',
-    borderRadius: 20,
-    paddingVertical: 10,
+    gap: 8,
+    borderRadius: 18,
+    paddingVertical: 12,
   },
-  toolIcon: { fontSize: 15 },
-  toolLabel: { color: '#fff', fontSize: 15, fontWeight: '800' },
+  toolBtnPressed: { backgroundColor: 'rgba(217,188,126,0.12)' },
+  toolLabel: { color: C.ink, fontSize: 14, fontWeight: '600', letterSpacing: 1.5 },
 });

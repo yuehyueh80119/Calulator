@@ -1,33 +1,31 @@
 import { useMemo, useState } from 'react';
 import { LayoutChangeEvent, StyleSheet, Text, View } from 'react-native';
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
-import { RAINBOW } from '../theme';
+import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
+import { C, FONT } from '../theme';
 
 interface Props {
+  id: string;
   value: number;
   winner: boolean;
   settled: boolean;
   flipped: boolean;
 }
 
-const STAR_COLORS = ['#FF3EA5', '#7B2CFF', '#00C2FF', '#FFD23F', '#2EDB6C', '#FFFFFF', '#FF6B5B'];
-
-/** Panel face shown while rolling for who goes first. The winner gets a rainbow background with stars. */
-export default function RollFace({ value, winner, settled, flipped }: Props) {
+/** Panel face shown while rolling for who goes first. The winner's side lights up in gold. */
+export default function RollFace({ id, value, winner, settled, flipped }: Props) {
   const [size, setSize] = useState({ w: 300, h: 300 });
-  const stars = useMemo(
+  const sparks = useMemo(
     () =>
-      Array.from({ length: 34 }, () => ({
-        left: `${Math.random() * 96}%` as const,
-        top: `${Math.random() * 94}%` as const,
-        size: 10 + Math.random() * 22,
-        color: STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)],
-        rotate: `${Math.random() * 72}deg`,
+      Array.from({ length: 26 }, () => ({
+        left: `${4 + Math.random() * 90}%` as const,
+        top: `${4 + Math.random() * 88}%` as const,
+        size: 8 + Math.random() * 16,
+        opacity: 0.25 + Math.random() * 0.6,
       })),
     [],
   );
   const showWin = winner && settled;
-  const fontSize = Math.min(size.h * 0.42, size.w * 0.42);
+  const fontSize = Math.min(size.h * 0.5, size.w * 0.45);
 
   return (
     <View
@@ -38,51 +36,51 @@ export default function RollFace({ value, winner, settled, flipped }: Props) {
         <>
           <Svg style={StyleSheet.absoluteFill} width="100%" height="100%">
             <Defs>
-              <LinearGradient id="rb" x1="0" y1="0" x2="1" y2="1">
-                {RAINBOW.map((c, i) => (
-                  <Stop key={c} offset={i / (RAINBOW.length - 1)} stopColor={c} />
-                ))}
+              <LinearGradient id={`win-${id}`} x1="0" y1="0" x2="0" y2="1">
+                <Stop offset="0" stopColor="#3A2C12" />
+                <Stop offset="1" stopColor="#120D05" />
               </LinearGradient>
+              <RadialGradient id={`winGlow-${id}`} cx="50%" cy="50%" rx="60%" ry="50%">
+                <Stop offset="0" stopColor="#F2D58E" stopOpacity={0.55} />
+                <Stop offset="1" stopColor="#F2D58E" stopOpacity={0} />
+              </RadialGradient>
             </Defs>
-            <Rect x="0" y="0" width="100%" height="100%" fill="url(#rb)" />
+            <Rect x="0" y="0" width="100%" height="100%" fill={`url(#win-${id})`} />
+            <Rect x="0" y="0" width="100%" height="100%" fill={`url(#winGlow-${id})`} />
           </Svg>
-          {stars.map((s, i) => (
+          {sparks.map((s, i) => (
             <Text
               key={i}
-              style={{
-                position: 'absolute',
-                left: s.left,
-                top: s.top,
-                fontSize: s.size,
-                color: s.color,
-                opacity: 0.85,
-                transform: [{ rotate: s.rotate }],
-              }}
+              style={{ position: 'absolute', left: s.left, top: s.top, fontSize: s.size, color: '#F6E3B0', opacity: s.opacity }}
             >
-              ★
+              ✦
             </Text>
           ))}
         </>
       )}
+      <View style={[styles.frame, showWin && { borderColor: C.gold }]} pointerEvents="none" />
       <View style={styles.center}>
+        <Text style={[styles.caption, { opacity: settled ? 1 : 0.5 }]}>
+          {settled ? (showWin ? '先 手' : '後 手') : 'D20'}
+        </Text>
         <Text
           allowFontScaling={false}
           style={[
             styles.value,
-            { fontSize, color: showWin ? '#000' : settled ? '#FFF' : '#8A8A8A' },
+            { fontSize, lineHeight: fontSize * 1.08, color: showWin ? '#FBEBC2' : settled ? C.inkDim : C.inkFaint },
           ]}
         >
           {value}
         </Text>
-        {showWin && <Text style={styles.caption}>先手！</Text>}
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  panel: { flex: 1, borderRadius: 22, overflow: 'hidden', backgroundColor: '#232325' },
+  panel: { flex: 1, borderRadius: 28, overflow: 'hidden', backgroundColor: C.surface },
+  frame: { ...StyleSheet.absoluteFill, margin: 7, borderRadius: 22, borderWidth: 1, borderColor: C.line },
   center: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
-  value: { fontWeight: '900', fontVariant: ['tabular-nums'], includeFontPadding: false },
-  caption: { fontSize: 22, fontWeight: '900', color: '#000', marginTop: -4 },
+  value: { fontFamily: FONT.numeral, includeFontPadding: false },
+  caption: { fontSize: 13, fontWeight: '600', letterSpacing: 4, color: C.gold },
 });

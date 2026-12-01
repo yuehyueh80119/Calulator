@@ -1,9 +1,11 @@
 import { useRef, useState } from 'react';
 import { LayoutChangeEvent, Pressable, StyleSheet, Text, View } from 'react-native';
+import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { Player } from '../types';
-import { inkFor, shade } from '../theme';
+import { C, FONT, alpha, shade } from '../theme';
 
 interface Props {
+  id: string;
   player: Player;
   flipped: boolean;
   dimmed: boolean;
@@ -17,48 +19,75 @@ const HOLD_DELAY = 400;
 const HOLD_INTERVAL = 90;
 
 /** One half of the screen. Left side = −1, right side = +1 (from the owner's view). Hold to repeat. */
-export default function PlayerPanel({ player, flipped, dimmed, delta, subtitle, onStep, onLevel }: Props) {
+export default function PlayerPanel({ id, player, flipped, dimmed, delta, subtitle, onStep, onLevel }: Props) {
   const [size, setSize] = useState({ w: 300, h: 300 });
-  const bg = dimmed ? shade(player.color, 0.55) : player.color;
-  const ink = inkFor(player.color);
-  const fontSize = Math.min(size.h * 0.42, size.w * (String(player.value).length > 2 ? 0.3 : 0.42));
+  const accent = player.color;
+  const digits = String(player.value).length;
+  const fontSize = Math.min(size.h * 0.5, size.w * (digits > 2 ? 0.3 : digits > 1 ? 0.42 : 0.5));
 
   return (
     <View
-      style={[styles.panel, { backgroundColor: bg, transform: flipped ? [{ rotate: '180deg' }] : [] }]}
+      style={[styles.panel, { transform: flipped ? [{ rotate: '180deg' }] : [] }]}
       onLayout={(e: LayoutChangeEvent) => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
     >
+      <Svg style={StyleSheet.absoluteFill} width="100%" height="100%">
+        <Defs>
+          <LinearGradient id={`bg-${id}`} x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor={shade(accent, 0.62)} />
+            <Stop offset="1" stopColor={shade(accent, 0.9)} />
+          </LinearGradient>
+          <RadialGradient id={`glow-${id}`} cx="50%" cy="54%" rx="55%" ry="45%">
+            <Stop offset="0" stopColor={accent} stopOpacity={0.38} />
+            <Stop offset="1" stopColor={accent} stopOpacity={0} />
+          </RadialGradient>
+        </Defs>
+        <Rect x="0" y="0" width="100%" height="100%" fill={`url(#bg-${id})`} />
+        <Rect x="0" y="0" width="100%" height="100%" fill={`url(#glow-${id})`} />
+      </Svg>
+      <View style={[styles.frame, { borderColor: alpha(accent, 0.35) }]} pointerEvents="none" />
+
       <View style={styles.row}>
-        <StepZone sign={-1} onStep={onStep} ink={ink} />
-        <StepZone sign={1} onStep={onStep} ink={ink} />
+        <StepZone sign={-1} onStep={onStep} />
+        <StepZone sign={1} onStep={onStep} />
       </View>
 
       <View style={styles.center} pointerEvents="none">
-        <Text style={[styles.value, { fontSize, color: ink }]} allowFontScaling={false}>
+        {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
+        <Text style={[styles.value, { fontSize, lineHeight: fontSize * 1.08 }]} allowFontScaling={false}>
           {player.value}
         </Text>
-        {subtitle ? <Text style={[styles.subtitle, { color: ink }]}>{subtitle}</Text> : null}
-      </View>
-
-      {delta !== 0 && (
-        <View style={styles.deltaWrap} pointerEvents="none">
-          <Text style={[styles.delta, { color: ink }]}>{delta > 0 ? `+${delta}` : delta}</Text>
+        <View style={[styles.deltaPill, { borderColor: alpha(accent, 0.6), opacity: delta !== 0 ? 1 : 0 }]}>
+          <Text style={[styles.delta, { color: C.ink }]}>{delta > 0 ? `+${delta}` : delta || '0'}</Text>
         </View>
-      )}
+      </View>
 
       <View style={styles.topBar} pointerEvents="box-none">
-        <Text style={[styles.name, { color: ink }]} numberOfLines={1}>
+        <Text style={styles.name} numberOfLines={1}>
           {player.name}
         </Text>
-        <Pressable onPress={onLevel} style={[styles.levelChip, { borderColor: ink }]} hitSlop={8}>
-          <Text style={[styles.levelText, { color: ink }]}>Lv {player.level}</Text>
+        <Pressable onPress={onLevel} style={styles.level} hitSlop={10} accessibilityLabel={`勇者等級 ${player.level}`}>
+          <Text style={styles.levelLabel}>LV</Text>
+          <View style={styles.pips}>
+            {[1, 2, 3].map((n) => (
+              <View
+                key={n}
+                style={[
+                  styles.pip,
+                  n <= player.level ? { backgroundColor: C.gold, borderColor: C.gold } : null,
+                ]}
+              />
+            ))}
+          </View>
+          <Text style={styles.levelNum}>{player.level}</Text>
         </Pressable>
       </View>
+
+      {dimmed && <View style={styles.dim} pointerEvents="none" />}
     </View>
   );
 }
 
-function StepZone({ sign, onStep, ink }: { sign: 1 | -1; onStep: (n: number) => void; ink: string }) {
+function StepZone({ sign, onStep }: { sign: 1 | -1; onStep: (n: number) => void }) {
   const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const interval = useRef<ReturnType<typeof setInterval> | null>(null);
   const repeated = useRef(false);
@@ -82,9 +111,7 @@ function StepZone({ sign, onStep, ink }: { sign: 1 | -1; onStep: (n: number) => 
           interval.current = setInterval(() => onStep(sign), HOLD_INTERVAL);
         }, HOLD_DELAY);
       }}
-      onPressOut={() => {
-        clear();
-      }}
+      onPressOut={clear}
       onPress={() => {
         if (!repeated.current) onStep(sign);
       }}
@@ -92,7 +119,10 @@ function StepZone({ sign, onStep, ink }: { sign: 1 | -1; onStep: (n: number) => 
     >
       {({ pressed }) => (
         <View style={[styles.zoneInner, sign > 0 ? styles.zoneRight : styles.zoneLeft, pressed && styles.zonePressed]}>
-          <Text style={[styles.sign, { color: ink }]}>{sign > 0 ? '+' : '−'}</Text>
+          <View style={styles.signWrap}>
+            <View style={styles.signBar} />
+            {sign > 0 && <View style={[styles.signBar, styles.signBarV]} />}
+          </View>
         </View>
       )}
     </Pressable>
@@ -100,29 +130,60 @@ function StepZone({ sign, onStep, ink }: { sign: 1 | -1; onStep: (n: number) => 
 }
 
 const styles = StyleSheet.create({
-  panel: { flex: 1, borderRadius: 22, overflow: 'hidden' },
+  panel: { flex: 1, borderRadius: 28, overflow: 'hidden', backgroundColor: C.surface },
+  frame: { ...StyleSheet.absoluteFill, margin: 7, borderRadius: 22, borderWidth: StyleSheet.hairlineWidth * 2 },
   row: { ...StyleSheet.absoluteFill, flexDirection: 'row' },
   zone: { flex: 1 },
-  zoneInner: { flex: 1, justifyContent: 'center', paddingHorizontal: 24 },
+  zoneInner: { flex: 1, justifyContent: 'center', paddingHorizontal: 30 },
   zoneLeft: { alignItems: 'flex-start' },
   zoneRight: { alignItems: 'flex-end' },
-  zonePressed: { backgroundColor: 'rgba(0,0,0,0.08)' },
-  sign: { fontSize: 44, fontWeight: '300', opacity: 0.45 },
+  zonePressed: { backgroundColor: 'rgba(255,255,255,0.04)' },
+  signWrap: { width: 22, height: 22, alignItems: 'center', justifyContent: 'center', opacity: 0.4 },
+  signBar: { position: 'absolute', width: 22, height: 2, borderRadius: 1, backgroundColor: C.ink },
+  signBarV: { width: 2, height: 22 },
   center: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
-  value: { fontWeight: '900', fontVariant: ['tabular-nums'], includeFontPadding: false },
-  subtitle: { fontSize: 15, fontWeight: '700', opacity: 0.6, marginTop: -6 },
-  deltaWrap: { position: 'absolute', top: '18%', right: '22%' },
-  delta: { fontSize: 30, fontWeight: '900', opacity: 0.75 },
+  value: {
+    fontFamily: FONT.numeral,
+    color: C.ink,
+    includeFontPadding: false,
+    textShadowColor: 'rgba(0,0,0,0.35)',
+    textShadowOffset: { width: 0, height: 4 },
+    textShadowRadius: 18,
+  },
+  subtitle: { fontSize: 12, fontWeight: '600', letterSpacing: 4, color: C.inkDim, marginBottom: 2 },
+  deltaPill: {
+    marginTop: 4,
+    paddingHorizontal: 12,
+    paddingVertical: 3,
+    borderRadius: 12,
+    borderWidth: 1,
+    backgroundColor: 'rgba(0,0,0,0.25)',
+  },
+  delta: { fontFamily: FONT.numeral, fontSize: 16 },
   topBar: {
     position: 'absolute',
-    top: 14,
-    left: 16,
-    right: 16,
+    top: 20,
+    left: 24,
+    right: 24,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  name: { fontSize: 16, fontWeight: '800', opacity: 0.7, flexShrink: 1 },
-  levelChip: { borderWidth: 2, borderRadius: 14, paddingHorizontal: 10, paddingVertical: 3, opacity: 0.8 },
-  levelText: { fontSize: 14, fontWeight: '900' },
+  name: { fontSize: 14, fontWeight: '600', letterSpacing: 1.5, color: C.inkDim, flexShrink: 1 },
+  level: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: C.goldLine,
+    backgroundColor: 'rgba(0,0,0,0.22)',
+  },
+  levelLabel: { fontFamily: FONT.numeral, fontSize: 11, letterSpacing: 1.5, color: C.gold },
+  levelNum: { fontFamily: FONT.numeral, fontSize: 13, color: C.ink },
+  pips: { flexDirection: 'row', gap: 4 },
+  pip: { width: 7, height: 7, borderWidth: 1, borderColor: C.goldDim, transform: [{ rotate: '45deg' }] },
+  dim: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(5,5,8,0.62)' },
 });

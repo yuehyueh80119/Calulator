@@ -1,5 +1,7 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Polygon, Stop } from 'react-native-svg';
+import Icon from './Icon';
+import { C } from '../theme';
 
 interface Props {
   open: boolean;
@@ -7,8 +9,8 @@ interface Props {
   size?: number;
 }
 
-/** Hexagonal centre button: dark with ☰ when closed, iridescent with ✕ when open. */
-export default function HexButton({ open, onPress, size = 64 }: Props) {
+/** Centre button: a gilded hexagon seal. Dark with ☰ when closed, gold with ✕ when open. */
+export default function HexButton({ open, onPress, size = 66 }: Props) {
   const s = size;
   const pts = (inset: number) => {
     const r = s / 2 - inset;
@@ -20,36 +22,34 @@ export default function HexButton({ open, onPress, size = 64 }: Props) {
   };
   return (
     <Pressable onPress={onPress} hitSlop={10} accessibilityRole="button" accessibilityLabel={open ? '關閉選單' : '開啟選單'}>
-      <View style={{ width: s, height: s }}>
-        <Svg width={s} height={s}>
-          <Defs>
-            <LinearGradient id="iri" x1="0" y1="0" x2="1" y2="1">
-              <Stop offset="0" stopColor="#FFB3E6" />
-              <Stop offset="0.5" stopColor="#E9F5FF" />
-              <Stop offset="1" stopColor="#8FD8FF" />
-            </LinearGradient>
-            <LinearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
-              <Stop offset="0" stopColor="#B9A6FF" />
-              <Stop offset="1" stopColor="#7FE3FF" />
-            </LinearGradient>
-          </Defs>
-          <Polygon points={pts(0)} fill="#000" />
-          <Polygon points={pts(4)} fill="url(#rim)" />
-          <Polygon points={pts(7)} fill={open ? 'url(#iri)' : '#111'} />
-        </Svg>
-        <View style={StyleSheet.absoluteFill} pointerEvents="none">
-          <View style={styles.center}>
-            <Text style={[styles.icon, { color: open ? '#000' : '#fff', fontSize: s * 0.36 }]}>
-              {open ? '✕' : '☰'}
-            </Text>
+      {({ pressed }) => (
+        <View style={{ width: s, height: s, transform: [{ scale: pressed ? 0.94 : 1 }] }}>
+          <Svg width={s} height={s}>
+            <Defs>
+              <LinearGradient id="hexRim" x1="0" y1="0" x2="1" y2="1">
+                <Stop offset="0" stopColor="#F4E2B4" />
+                <Stop offset="0.5" stopColor="#B8955A" />
+                <Stop offset="1" stopColor="#E9D29A" />
+              </LinearGradient>
+              <LinearGradient id="hexCore" x1="0" y1="0" x2="0" y2="1">
+                <Stop offset="0" stopColor={open ? '#EAD39C' : '#1E1E25'} />
+                <Stop offset="1" stopColor={open ? '#B99657' : '#0C0C10'} />
+              </LinearGradient>
+            </Defs>
+            <Polygon points={pts(0)} fill={C.bg} />
+            <Polygon points={pts(3)} fill="url(#hexRim)" />
+            <Polygon points={pts(5)} fill="url(#hexCore)" />
+            <Polygon points={pts(9)} fill="none" stroke={open ? 'rgba(0,0,0,0.25)' : C.goldLine} strokeWidth={1} />
+          </Svg>
+          <View style={[StyleSheet.absoluteFill, styles.center]} pointerEvents="none">
+            <Icon name={open ? 'close' : 'menu'} size={s * 0.36} color={open ? '#1A1408' : C.gold} stroke={2} />
           </View>
         </View>
-      </View>
+      )}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  icon: { fontWeight: '900' },
+  center: { alignItems: 'center', justifyContent: 'center' },
 });

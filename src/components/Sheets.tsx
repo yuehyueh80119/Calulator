@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Linking, Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import Sheet from './Sheet';
 import { GameState, HistoryEntry, Player, Settings } from '../types';
-import { PALETTE } from '../theme';
+import { C, ELEMENTS, FONT, alpha } from '../theme';
 
 const GA_INDEX_URL = 'https://index.gatcg.com/';
 
@@ -29,7 +29,7 @@ export function SettingsSheet({ visible, onClose, state, onSettings, onPlayer }:
             style={[s.segItem, settings.mode === m && s.segActive]}
           >
             <Text style={[s.segText, settings.mode === m && s.segTextActive]}>
-              {m === 'damage' ? '傷害累計（從 0 往上）' : '生命倒數'}
+              {m === 'damage' ? '傷害累計' : '生命倒數'}
             </Text>
           </Pressable>
         ))}
@@ -48,34 +48,43 @@ export function SettingsSheet({ visible, onClose, state, onSettings, onPlayer }:
 
       {players.map((p, i) => (
         <View key={i} style={s.card}>
-          <Text style={s.section}>{i === 0 ? '上方玩家' : '下方玩家'}</Text>
+          <Text style={s.section}>{i === 0 ? '上方玩家' : '下方玩家'}　·　屬性</Text>
           <TextInput
             value={p.name}
             onChangeText={(name) => onPlayer(i, { name })}
             style={s.input}
             placeholder="名稱"
-            placeholderTextColor="#777"
+            placeholderTextColor={C.inkFaint}
             maxLength={16}
           />
           <View style={s.swatches}>
-            {PALETTE.map((c) => (
-              <Pressable
-                key={c}
-                onPress={() => onPlayer(i, { color: c })}
-                style={[s.swatch, { backgroundColor: c }, p.color === c && s.swatchActive]}
-              />
-            ))}
+            {ELEMENTS.map((e) => {
+              const active = p.color === e.color;
+              return (
+                <Pressable
+                  key={e.key}
+                  onPress={() => onPlayer(i, { color: e.color })}
+                  style={[
+                    s.swatch,
+                    { borderColor: active ? e.color : C.line, backgroundColor: active ? alpha(e.color, 0.18) : 'transparent' },
+                  ]}
+                >
+                  <View style={[s.swatchDot, { backgroundColor: e.color }]} />
+                  <Text style={[s.swatchText, active && { color: C.ink }]}>{e.name}</Text>
+                </Pressable>
+              );
+            })}
           </View>
         </View>
       ))}
 
       <View style={s.rowBetween}>
         <Text style={s.label}>螢幕保持常亮</Text>
-        <Switch value={settings.keepAwake} onValueChange={(keepAwake) => onSettings({ keepAwake })} />
+        <Switch trackColor={{ true: C.gold, false: C.surface2 }} thumbColor="#fff" value={settings.keepAwake} onValueChange={(keepAwake) => onSettings({ keepAwake })} />
       </View>
       <View style={s.rowBetween}>
         <Text style={s.label}>觸覺回饋</Text>
-        <Switch value={settings.haptics} onValueChange={(haptics) => onSettings({ haptics })} />
+        <Switch trackColor={{ true: C.gold, false: C.surface2 }} thumbColor="#fff" value={settings.haptics} onValueChange={(haptics) => onSettings({ haptics })} />
       </View>
     </Sheet>
   );
@@ -178,7 +187,7 @@ export function HelpSheet({ visible, onClose }: { visible: boolean; onClose: () 
         • 點數字左半邊 −1、右半邊 +1；按住不放會連續增減。{'\n'}
         • 上方玩家的畫面是倒過來的，方便面對面遊玩。{'\n'}
         • 數字旁出現的 +N / −N 是這一波的變化量，停手約 2 秒後會寫進「紀錄」。{'\n'}
-        • 右上角「Lv」是勇者（Champion）等級，點一下 +1（0→3 循環）。{'\n'}
+        • 角落的「LV」是勇者（Champion）等級，點一下 +1（0→3 循環）。{'\n'}
         • 預設為「傷害累計」：Grand Archive 的勇者是累積傷害，達到勇者生命值即落敗。也可以在設定改成生命倒數。{'\n'}
         • 中間六角形按鈕可以重新開始、擲骰決定先手、復原上一步、開啟設定。{'\n'}
         • 卡牌搜尋會開啟 Grand Archive 官方卡牌資料庫。
@@ -192,34 +201,67 @@ export function openCardSearch() {
 }
 
 const s = StyleSheet.create({
-  section: { color: '#9A9AA5', fontSize: 13, fontWeight: '800', letterSpacing: 1 },
-  label: { color: '#fff', fontSize: 16, fontWeight: '700' },
-  hint: { color: '#8A8A95', fontSize: 13 },
-  body: { color: '#E6E6EA', fontSize: 15, lineHeight: 26 },
-  link: { color: '#FF5C7A', fontSize: 15, fontWeight: '800' },
-  rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  segment: { flexDirection: 'row', backgroundColor: '#2A2A30', borderRadius: 14, padding: 4, gap: 4 },
-  segItem: { flex: 1, paddingVertical: 10, borderRadius: 10, alignItems: 'center' },
-  segActive: { backgroundColor: '#fff' },
-  segText: { color: '#BBB', fontWeight: '800', fontSize: 13 },
-  segTextActive: { color: '#000' },
-  stepper: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  stepBtn: { width: 38, height: 38, borderRadius: 19, backgroundColor: '#2C2C33', alignItems: 'center', justifyContent: 'center' },
-  stepBtnText: { color: '#fff', fontSize: 22, fontWeight: '800' },
-  stepValue: { color: '#fff', fontSize: 22, fontWeight: '900', minWidth: 36, textAlign: 'center' },
-  card: { backgroundColor: '#24242A', borderRadius: 16, padding: 14, gap: 10 },
-  input: { backgroundColor: '#1B1B1F', color: '#fff', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, fontSize: 16 },
-  swatches: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  swatch: { width: 34, height: 34, borderRadius: 17, borderWidth: 3, borderColor: 'transparent' },
-  swatchActive: { borderColor: '#fff' },
-  historyRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  dot: { width: 10, height: 10, borderRadius: 5 },
-  historyText: { color: '#fff', fontSize: 15, flex: 1 },
-  historyTime: { color: '#77777F', fontSize: 12, fontVariant: ['tabular-nums'] },
-  diceResult: { alignItems: 'center', paddingVertical: 12 },
-  diceLabel: { color: '#9A9AA5', fontSize: 14, fontWeight: '800' },
-  diceValue: { color: '#fff', fontSize: 96, fontWeight: '900' },
-  diceRow: { flexDirection: 'row', gap: 12 },
-  diceBtn: { flex: 1, backgroundColor: '#fff', borderRadius: 16, paddingVertical: 16, alignItems: 'center' },
-  diceBtnText: { color: '#000', fontSize: 18, fontWeight: '900' },
+  section: { color: C.gold, fontSize: 12, fontWeight: '600', letterSpacing: 2 },
+  label: { color: C.ink, fontSize: 16, fontWeight: '500' },
+  hint: { color: C.inkDim, fontSize: 13, lineHeight: 19 },
+  body: { color: C.ink, fontSize: 15, lineHeight: 27, opacity: 0.9 },
+  link: { color: C.gold, fontSize: 14, fontWeight: '600', letterSpacing: 1 },
+  rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 4 },
+  segment: { flexDirection: 'row', backgroundColor: C.bg, borderRadius: 14, padding: 4, gap: 4, borderWidth: 1, borderColor: C.line },
+  segItem: { flex: 1, paddingVertical: 11, borderRadius: 10, alignItems: 'center' },
+  segActive: { backgroundColor: C.surface2, borderWidth: 1, borderColor: C.goldLine },
+  segText: { color: C.inkDim, fontWeight: '600', fontSize: 14, letterSpacing: 1 },
+  segTextActive: { color: C.gold },
+  stepper: { flexDirection: 'row', alignItems: 'center', gap: 14 },
+  stepBtn: { width: 38, height: 38, borderRadius: 19, borderWidth: 1, borderColor: C.goldLine, alignItems: 'center', justifyContent: 'center' },
+  stepBtnText: { color: C.gold, fontSize: 20, fontWeight: '400' },
+  stepValue: { color: C.ink, fontSize: 24, fontFamily: FONT.numeral, minWidth: 44, textAlign: 'center' },
+  card: { backgroundColor: C.bg, borderRadius: 18, padding: 16, gap: 12, borderWidth: 1, borderColor: C.line },
+  input: {
+    backgroundColor: C.surface,
+    color: C.ink,
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+    fontSize: 16,
+    borderWidth: 1,
+    borderColor: C.line,
+  },
+  swatches: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  swatch: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 11,
+    paddingVertical: 7,
+    borderRadius: 16,
+    borderWidth: 1,
+  },
+  swatchDot: { width: 10, height: 10, borderRadius: 5 },
+  swatchText: { color: C.inkDim, fontSize: 14, fontWeight: '600' },
+  historyRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 4 },
+  dot: { width: 8, height: 8, borderRadius: 4 },
+  historyText: { color: C.ink, fontSize: 15, flex: 1, lineHeight: 21 },
+  historyTime: { color: C.inkFaint, fontSize: 12, fontVariant: ['tabular-nums'] },
+  diceResult: {
+    alignItems: 'center',
+    paddingVertical: 18,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: C.goldLine,
+    backgroundColor: C.bg,
+  },
+  diceLabel: { color: C.gold, fontSize: 12, fontWeight: '600', letterSpacing: 3 },
+  diceValue: { color: C.ink, fontSize: 88, fontFamily: FONT.numeral, lineHeight: 104 },
+  diceRow: { flexDirection: 'row', gap: 10 },
+  diceBtn: {
+    flex: 1,
+    borderRadius: 16,
+    paddingVertical: 15,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: C.goldLine,
+    backgroundColor: C.surface2,
+  },
+  diceBtnText: { color: C.ink, fontSize: 16, fontWeight: '600', letterSpacing: 1.5 },
 });
