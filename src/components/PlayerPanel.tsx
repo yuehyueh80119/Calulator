@@ -16,6 +16,9 @@ interface Props {
 }
 
 const HOLD_DELAY = 400;
+
+/** The placeholder names ("玩家 1", "玩家 2") are not shown on the board; custom names are. */
+const isDefaultName = (name: string) => /^\s*(玩家\s*\d+)?\s*$/.test(name);
 const HOLD_INTERVAL = 90;
 
 /** One half of the screen. Left side = −1, right side = +1 (from the owner's view). Hold to repeat. */
@@ -62,9 +65,13 @@ export default function PlayerPanel({ id, player, flipped, dimmed, delta, subtit
       </View>
 
       <View style={styles.topBar} pointerEvents="box-none">
-        <Text style={styles.name} numberOfLines={1}>
-          {player.name}
-        </Text>
+        {isDefaultName(player.name) ? (
+          <View />
+        ) : (
+          <Text style={styles.name} numberOfLines={1}>
+            {player.name}
+          </Text>
+        )}
         <Pressable onPress={onLevel} style={styles.level} hitSlop={10} accessibilityLabel={`勇者等級 ${player.level}`}>
           <Text style={styles.levelLabel}>LV</Text>
           <View style={styles.pips}>
