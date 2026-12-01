@@ -41,10 +41,19 @@
       [
         "expo-localization",
         {
-          "supportedLocales": ["en", "zh-Hant"]
+          "supportedLocales": [
+            "en",
+            "zh-Hant"
+          ]
         }
       ]
     ],
-    "scheme": "lifesigil"
+    "scheme": "lifesigil",
+    "extra": {
+      "eas": {
+        "projectId": "6b39fa5b-4a3a-409c-83d5-656c80f6ad38"
+      }
+    },
+    "owner": "yueh801109"
   }
 }
