@@ -1,6 +1,6 @@
-# GA 計血器 — Grand Archive Life Counter
+# Life Sigil — TCG 雙人計血器
 
-用 React Native（Expo）做的 Grand Archive 雙人計血器，深色＋金色細線的質感風格，數字使用 Cinzel 字體。
+用 React Native（Expo）做的雙人計血器，為 Grand Archive TCG 玩家打造（非官方），深色＋金色細線的質感風格，數字使用 Cinzel 字體。
 
 ## 功能
 - 上下分割畫面，上方玩家畫面倒轉，面對面使用
@@ -35,7 +35,7 @@ npx eas-cli@latest build -p ios --profile production   # 雲端打包，過程�
 npx eas-cli@latest submit -p ios --latest # 上傳到 App Store Connect / TestFlight
 ```
 
-上傳後在 iPhone 安裝 **TestFlight** App，就能安裝 GA 計血器。
+上傳後在 iPhone 安裝 **TestFlight** App，就能安裝 Life Sigil。
 
 只想裝在自己的手機（不經 TestFlight）：
 ```bash

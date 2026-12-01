@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "GA 計血器",
-    "slug": "ga-life-counter",
+    "name": "Life Sigil",
+    "slug": "life-sigil",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -9,7 +9,7 @@
     "backgroundColor": "#08080B",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.yuehyueh80119.galifecounter",
+      "bundleIdentifier": "com.yuehyueh80119.lifesigil",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
@@ -22,7 +22,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.yuehyueh80119.galifecounter"
+      "package": "com.yuehyueh80119.lifesigil"
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -39,6 +39,6 @@
         }
       ]
     ],
-    "scheme": "galifecounter"
+    "scheme": "lifesigil"
   }
 }

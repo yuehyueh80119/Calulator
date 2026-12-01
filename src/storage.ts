@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { GameState } from './types';
 import { DEFAULT_COLORS, ELEMENTS } from './theme';
 
+// Storage key kept from the app's earlier name so saved games carry over.
 const KEY = 'ga-life-counter/v1';
 const OLD_TOP_DEFAULT = ELEMENTS.find((e) => e.key === 'arcane')!.color;
 
