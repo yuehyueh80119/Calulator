@@ -16,7 +16,7 @@ export const ELEMENTS: Element[] = [
   { key: 'norm', name: '無', color: '#8E9AAF' },
 ];
 
-export const DEFAULT_COLORS = [ELEMENTS[3].color, ELEMENTS[1].color];
+export const DEFAULT_COLORS = [ELEMENTS[5].color, ELEMENTS[1].color]; // top: 光 Luxem, bottom: 水 Water
 
 export const C = {
   bg: '#08080B',

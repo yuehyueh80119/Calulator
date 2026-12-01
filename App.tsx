@@ -7,7 +7,7 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import { useFonts, Cinzel_500Medium, Cinzel_700Bold } from '@expo-google-fonts/cinzel';
 
 import PlayerPanel from './src/components/PlayerPanel';
-import HexButton from './src/components/HexButton';
+import CenterButton from './src/components/CenterButton';
 import RadialMenu from './src/components/RadialMenu';
 import RollFace from './src/components/RollFace';
 import { DiceSheet, HelpSheet, HistorySheet, SettingsSheet, openCardSearch } from './src/components/Sheets';
@@ -265,7 +265,7 @@ function Main() {
               ]}
             />
           )}
-          <HexButton
+          <CenterButton
             open={menuOpen || !!roll}
             onPress={() => {
               if (roll) {
