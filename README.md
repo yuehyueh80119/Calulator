@@ -19,3 +19,23 @@ npx expo start
 ```
 用手機的 **Expo Go** 掃 QR code 即可在 iPhone / Android 上執行。
 發佈到 App Store / Google Play 可使用 `npx eas-cli@latest build`。
+
+## 打包成 iPhone App（EAS Build）
+
+需要：Expo 帳號（免費）＋ Apple Developer Program（每年 US$99）。不需要 Mac。
+
+```bash
+npm install
+npx eas-cli@latest login                  # 登入 Expo 帳號
+npx eas-cli@latest init                   # 第一次：建立 EAS 專案
+npx eas-cli@latest build -p ios --profile production   # 雲端打包，過程中登入 Apple 帳號，憑證自動處理
+npx eas-cli@latest submit -p ios --latest # 上傳到 App Store Connect / TestFlight
+```
+
+上傳後在 iPhone 安裝 **TestFlight** App，就能安裝 GA 計血器。
+
+只想裝在自己的手機（不經 TestFlight）：
+```bash
+npx eas-cli@latest device:create          # 用 iPhone 開啟產生的連結，註冊裝置
+npx eas-cli@latest build -p ios --profile preview      # 完成後用 iPhone 掃 QR code 安裝
+```
