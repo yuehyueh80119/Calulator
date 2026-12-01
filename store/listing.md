@@ -86,8 +86,8 @@ GA 計血器
 **App 隱私權（App Privacy）**：選「不收集資料」（Data Not Collected）
 
 **其他必填**
-- 隱私權政策網址：（待建立，建議放在 GitHub Pages）
-- 支援網址：（可先用 GitHub repo 網址 `https://github.com/yuehyueh80119/Calulator`）
+- 隱私權政策網址：`https://yuehyueh80119.github.io/Calulator/privacy.html`
+- 支援網址：`https://yuehyueh80119.github.io/Calulator/`
 - 版權：`2026 <你的名字或團隊名稱>`
 
 ---
@@ -120,7 +120,7 @@ GA 計血器
 **目標對象**：13 歲以上（避免觸發兒童政策的額外審查）
 
 **其他必填**
-- 隱私權政策網址：（待建立）
+- 隱私權政策網址：`https://yuehyueh80119.github.io/Calulator/privacy.html`
 - 聯絡電子郵件：（你的支援信箱）
 - 廣告：否
 - 應用程式內購：無
