@@ -3,6 +3,7 @@ import { LayoutChangeEvent, Pressable, StyleSheet, Text, View } from 'react-nati
 import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { Player } from '../types';
 import { C, FONT, alpha, shade } from '../theme';
+import Icon from './Icon';
 
 interface Props {
   id: string;
@@ -12,7 +13,7 @@ interface Props {
   delta: number;
   subtitle?: string;
   onStep: (amount: number) => void;
-  onLevel: () => void;
+  onPickCards: () => void;
 }
 
 const HOLD_DELAY = 400;
@@ -22,7 +23,7 @@ const isDefaultName = (name: string) => /^\s*(玩家\s*\d+)?\s*$/.test(name);
 const HOLD_INTERVAL = 90;
 
 /** One half of the screen. Left side = −1, right side = +1 (from the owner's view). Hold to repeat. */
-export default function PlayerPanel({ id, player, flipped, dimmed, delta, subtitle, onStep, onLevel }: Props) {
+export default function PlayerPanel({ id, player, flipped, dimmed, delta, subtitle, onStep, onPickCards }: Props) {
   const [size, setSize] = useState({ w: 300, h: 300 });
   const accent = player.color;
   const digits = String(player.value).length;
@@ -72,20 +73,9 @@ export default function PlayerPanel({ id, player, flipped, dimmed, delta, subtit
             {player.name}
           </Text>
         )}
-        <Pressable onPress={onLevel} style={styles.level} hitSlop={10} accessibilityLabel={`勇者等級 ${player.level}`}>
-          <Text style={styles.levelLabel}>LV</Text>
-          <View style={styles.pips}>
-            {[1, 2, 3].map((n) => (
-              <View
-                key={n}
-                style={[
-                  styles.pip,
-                  n <= player.level ? { backgroundColor: C.gold, borderColor: C.gold } : null,
-                ]}
-              />
-            ))}
-          </View>
-          <Text style={styles.levelNum}>{player.level}</Text>
+        <Pressable onPress={onPickCards} style={styles.pick} hitSlop={10} accessibilityLabel="隨機選手牌">
+          <Icon name="cards" size={15} color={C.gold} />
+          <Text style={styles.pickText}>選牌</Text>
         </Pressable>
       </View>
 
@@ -177,10 +167,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   name: { fontSize: 14, fontWeight: '600', letterSpacing: 1.5, color: C.inkDim, flexShrink: 1 },
-  level: {
+  pick: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 6,
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 16,
@@ -188,9 +178,6 @@ const styles = StyleSheet.create({
     borderColor: C.goldLine,
     backgroundColor: 'rgba(0,0,0,0.22)',
   },
-  levelLabel: { fontFamily: FONT.numeral, fontSize: 11, letterSpacing: 1.5, color: C.gold },
-  levelNum: { fontFamily: FONT.numeral, fontSize: 13, color: C.ink },
-  pips: { flexDirection: 'row', gap: 4 },
-  pip: { width: 7, height: 7, borderWidth: 1, borderColor: C.goldDim, transform: [{ rotate: '45deg' }] },
+  pickText: { fontSize: 13, fontWeight: '600', letterSpacing: 1.5, color: C.ink },
   dim: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(5,5,8,0.78)' },
 });

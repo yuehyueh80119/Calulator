@@ -10,7 +10,7 @@ import PlayerPanel from './src/components/PlayerPanel';
 import CenterButton from './src/components/CenterButton';
 import RadialMenu from './src/components/RadialMenu';
 import RollFace from './src/components/RollFace';
-import { DiceSheet, HelpSheet, HistorySheet, SettingsSheet, openCardSearch } from './src/components/Sheets';
+import { DiceSheet, HandSheet, HelpSheet, HistorySheet, SettingsSheet, openCardSearch } from './src/components/Sheets';
 import { SheetFlipContext } from './src/components/Sheet';
 import { DEFAULT_STATE, loadState, saveState } from './src/storage';
 import { GameState, HistoryEntry, Player, Settings } from './src/types';
@@ -19,7 +19,7 @@ import { C } from './src/theme';
 const COMMIT_DELAY = 1800;
 const MAX_HISTORY = 300;
 
-type SheetName = 'settings' | 'history' | 'dice' | 'help' | null;
+type SheetName = 'settings' | 'history' | 'dice' | 'help' | 'hand' | null;
 interface RollState {
   values: [number, number];
   settled: boolean;
@@ -135,13 +135,6 @@ function Main() {
     [commit],
   );
 
-  const cycleLevel = (i: number) => {
-    const player = state.players[i];
-    const level = (player.level + 1) % 4;
-    setPlayer(i, { level });
-    pushHistory({ player: i, text: `${player.name} 勇者等級 → Lv ${level}` });
-  };
-
   const setPlayer = (i: number, patch: Partial<Player>) =>
     setState((s) => ({ ...s, players: s.players.map((p, idx) => (idx === i ? { ...p, ...patch } : p)) }));
 
@@ -232,7 +225,7 @@ function Main() {
                 delta={deltas[i]}
                 subtitle={subtitle}
                 onStep={(n) => step(i, n)}
-                onLevel={() => cycleLevel(i)}
+                onPickCards={() => openSheet('hand', i === 0)}
               />
             )}
           </View>
@@ -303,6 +296,11 @@ function Main() {
           onLog={(text) => pushHistory({ text })}
         />
         <HelpSheet visible={sheet === 'help'} onClose={() => setSheet(null)} />
+        <HandSheet
+          visible={sheet === 'hand'}
+          onClose={() => setSheet(null)}
+          onLog={(text) => pushHistory({ text })}
+        />
       </SheetFlipContext.Provider>
     </View>
   );

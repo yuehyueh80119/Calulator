@@ -1,6 +1,6 @@
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
-export type IconName = 'dice' | 'history' | 'search' | 'close' | 'menu';
+export type IconName = 'dice' | 'history' | 'search' | 'close' | 'menu' | 'cards';
 
 /** Thin line icons drawn with SVG so they look the same on every platform. */
 export default function Icon({ name, size = 18, color = '#fff', stroke = 1.7 }: { name: IconName; size?: number; color?: string; stroke?: number }) {
@@ -27,6 +27,12 @@ export default function Icon({ name, size = 18, color = '#fff', stroke = 1.7 }: 
         <>
           <Circle cx="11" cy="11" r="6.5" {...p} />
           <Path d="M16 16l4 4" {...p} />
+        </>
+      )}
+      {name === 'cards' && (
+        <>
+          <Rect x="3.5" y="6" width="10" height="14" rx="2" transform="rotate(-12 8.5 13)" {...p} />
+          <Rect x="10.5" y="4" width="10" height="14" rx="2" transform="rotate(10 15.5 11)" {...p} />
         </>
       )}
       {name === 'close' && <Path d="M6 6l12 12M18 6L6 18" {...p} />}
