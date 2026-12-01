@@ -297,7 +297,11 @@ function Main() {
           players={state.players}
           onClear={() => setState((s) => ({ ...s, history: [] }))}
         />
-        <DiceSheet visible={sheet === 'dice'} onClose={() => setSheet(null)} />
+        <DiceSheet
+          visible={sheet === 'dice'}
+          onClose={() => setSheet(null)}
+          onLog={(text) => pushHistory({ text })}
+        />
         <HelpSheet visible={sheet === 'help'} onClose={() => setSheet(null)} />
       </SheetFlipContext.Provider>
     </View>

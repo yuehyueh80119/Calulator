@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Linking, Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import Sheet from './Sheet';
+import HandPicker from './HandPicker';
 import { GameState, HistoryEntry, Player, Settings } from '../types';
 import { C, ELEMENTS, FONT, alpha } from '../theme';
 
@@ -159,25 +160,57 @@ function rollDie(sides: number) {
   return 1 + Math.floor(Math.random() * sides);
 }
 
-export function DiceSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
+type DiceTab = 'dice' | 'hand';
+
+export function DiceSheet({
+  visible,
+  onClose,
+  onLog,
+}: {
+  visible: boolean;
+  onClose: () => void;
+  onLog?: (text: string) => void;
+}) {
+  const [tab, setTab] = useState<DiceTab>('dice');
   const [result, setResult] = useState<{ label: string; text: string } | null>(null);
   const roll = (label: string, sides: number) => {
     const n = rollDie(sides);
-    setResult({ label, text: sides === 2 ? (n === 1 ? '正面' : '反面') : String(n) });
+    const text = sides === 2 ? (n === 1 ? '正面' : '反面') : String(n);
+    setResult({ label, text });
+    onLog?.(`${label}：${text}`);
   };
   return (
     <Sheet visible={visible} title="骰子" onClose={onClose}>
-      <View style={s.diceResult}>
-        <Text style={s.diceLabel}>{result?.label ?? '選一顆骰子'}</Text>
-        <Text style={s.diceValue}>{result?.text ?? '–'}</Text>
-      </View>
-      <View style={s.diceRow}>
-        {DICE.map((d) => (
-          <Pressable key={d.label} onPress={() => roll(d.label, d.sides)} style={s.diceBtn}>
-            <Text style={s.diceBtnText}>{d.label}</Text>
+      <View style={s.segment}>
+        {(
+          [
+            ['dice', '擲骰'],
+            ['hand', '隨機選手牌'],
+          ] as const
+        ).map(([key, label]) => (
+          <Pressable key={key} onPress={() => setTab(key)} style={[s.segItem, tab === key && s.segActive]}>
+            <Text style={[s.segText, tab === key && s.segTextActive]}>{label}</Text>
           </Pressable>
         ))}
       </View>
+
+      {tab === 'dice' ? (
+        <>
+          <View style={s.diceResult}>
+            <Text style={s.diceLabel}>{result?.label ?? '選一顆骰子'}</Text>
+            <Text style={s.diceValue}>{result?.text ?? '–'}</Text>
+          </View>
+          <View style={s.diceRow}>
+            {DICE.map((d) => (
+              <Pressable key={d.label} onPress={() => roll(d.label, d.sides)} style={s.diceBtn}>
+                <Text style={s.diceBtnText}>{d.label}</Text>
+              </Pressable>
+            ))}
+          </View>
+        </>
+      ) : (
+        <HandPicker onResult={onLog} />
+      )}
     </Sheet>
   );
 }
@@ -194,6 +227,7 @@ export function HelpSheet({ visible, onClose }: { visible: boolean; onClose: () 
         • 角落的「LV」是勇者（Champion）等級，點一下 +1（0→3 循環）。{'\n'}
         • 預設為「傷害累計」：Grand Archive 的勇者是累積傷害，達到勇者生命值即落敗。也可以在設定改成生命倒數。{'\n'}
         • 中間六角形按鈕可以重新開始、擲骰決定先手、復原上一步、開啟設定。{'\n'}
+        • 骰子 →「隨機選手牌」：設定對手手牌張數與要選的張數（1–3），擲骰後會標出被選中的位置（由左至右編號）。{'\n'}
         • 卡牌搜尋會開啟 Grand Archive 官方卡牌資料庫。
       </Text>
     </Sheet>
