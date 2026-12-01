@@ -19,6 +19,10 @@ npx expo start
 用手機的 **Expo Go** 掃 QR code 即可在 iPhone / Android 上執行。
 發佈到 App Store / Google Play 可使用 `npx eas-cli@latest build`。
 
+## 商店上架
+
+截圖、主視覺圖與文案都在 [store/listing.md](store/listing.md)。
+
 ## 打包成 iPhone App（EAS Build）
 
 需要：Expo 帳號（免費）＋ Apple Developer Program（每年 US$99）。不需要 Mac。
