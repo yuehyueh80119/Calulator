@@ -5,7 +5,8 @@ import { C } from '../theme';
 
 export interface MenuItem {
   label: string;
-  onPress: () => void;
+  /** flipped = pressed from the top (rotated) player's fan */
+  onPress: (flipped: boolean) => void;
 }
 
 export interface ToolItem extends MenuItem {
@@ -41,15 +42,15 @@ export default function RadialMenu({ items, tools }: Props) {
 
   return (
     <View style={styles.anchor} pointerEvents="box-none">
-      <Fan items={items} tools={tools} progress={progress} />
+      <Fan items={items} tools={tools} progress={progress} flipped={false} />
       <View style={[styles.anchor, styles.flipped]} pointerEvents="box-none">
-        <Fan items={items} tools={tools} progress={progress} />
+        <Fan items={items} tools={tools} progress={progress} flipped />
       </View>
     </View>
   );
 }
 
-function Fan({ items, tools, progress }: Props & { progress: Animated.Value }) {
+function Fan({ items, tools, progress, flipped }: Props & { progress: Animated.Value; flipped: boolean }) {
   const { width } = useWindowDimensions();
   const outerX = Math.min(width / 2 - 12, 190) - PILL_W / 2;
   const outer = [
@@ -78,7 +79,7 @@ function Fan({ items, tools, progress }: Props & { progress: Animated.Value }) {
             style={[styles.toolWrap, place(Math.cos(a) * INNER.r, Math.sin(a) * INNER.r)]}
           >
             <Pressable
-              onPress={t.onPress}
+              onPress={() => t.onPress(flipped)}
               style={({ pressed }) => [styles.tool, pressed && styles.pressed]}
               accessibilityLabel={t.label}
             >
@@ -97,7 +98,7 @@ function Fan({ items, tools, progress }: Props & { progress: Animated.Value }) {
             key={item.label}
             style={[styles.pillWrap, place(pos.x, pos.y)]}
           >
-            <Pressable onPress={item.onPress} style={({ pressed }) => [styles.pill, pressed && styles.pressed]}>
+            <Pressable onPress={() => item.onPress(flipped)} style={({ pressed }) => [styles.pill, pressed && styles.pressed]}>
               <Text style={styles.label} numberOfLines={1}>
                 {item.label}
               </Text>

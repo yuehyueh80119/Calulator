@@ -11,6 +11,7 @@ import HexButton from './src/components/HexButton';
 import RadialMenu from './src/components/RadialMenu';
 import RollFace from './src/components/RollFace';
 import { DiceSheet, HelpSheet, HistorySheet, SettingsSheet, openCardSearch } from './src/components/Sheets';
+import { SheetFlipContext } from './src/components/Sheet';
 import { DEFAULT_STATE, loadState, saveState } from './src/storage';
 import { GameState, HistoryEntry, Player, Settings } from './src/types';
 import { C } from './src/theme';
@@ -48,6 +49,7 @@ function Main() {
   const [loaded, setLoaded] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [sheet, setSheet] = useState<SheetName>(null);
+  const [sheetFlipped, setSheetFlipped] = useState(false);
   const [roll, setRoll] = useState<RollState | null>(null);
   const [deltas, setDeltas] = useState<[number, number]>([0, 0]);
 
@@ -200,7 +202,8 @@ function Main() {
     }, 65);
   };
 
-  const openSheet = (name: SheetName) => {
+  const openSheet = (name: SheetName, flipped: boolean) => {
+    setSheetFlipped(flipped);
     flushAll();
     setMenuOpen(false);
     setSheet(name);
@@ -244,13 +247,13 @@ function Main() {
               items={[
                 { label: '重新開始', onPress: restart },
                 { label: '擲骰定先手', onPress: rollFirst },
-                { label: '設定', onPress: () => openSheet('settings') },
-                { label: '說明', onPress: () => openSheet('help') },
+                { label: '設定', onPress: (flipped) => openSheet('settings', flipped) },
+                { label: '說明', onPress: (flipped) => openSheet('help', flipped) },
                 { label: '復原', onPress: undo },
               ]}
               tools={[
-                { icon: 'dice', label: '骰子', onPress: () => openSheet('dice') },
-                { icon: 'history', label: '紀錄', onPress: () => openSheet('history') },
+                { icon: 'dice', label: '骰子', onPress: (flipped) => openSheet('dice', flipped) },
+                { icon: 'history', label: '紀錄', onPress: (flipped) => openSheet('history', flipped) },
                 {
                   icon: 'search',
                   label: '卡牌搜尋',
@@ -279,22 +282,24 @@ function Main() {
 
       </View>
 
-      <SettingsSheet
-        visible={sheet === 'settings'}
-        onClose={() => setSheet(null)}
-        state={state}
-        onSettings={setSettings}
-        onPlayer={setPlayer}
-      />
-      <HistorySheet
-        visible={sheet === 'history'}
-        onClose={() => setSheet(null)}
-        history={state.history}
-        players={state.players}
-        onClear={() => setState((s) => ({ ...s, history: [] }))}
-      />
-      <DiceSheet visible={sheet === 'dice'} onClose={() => setSheet(null)} />
-      <HelpSheet visible={sheet === 'help'} onClose={() => setSheet(null)} />
+      <SheetFlipContext.Provider value={sheetFlipped}>
+        <SettingsSheet
+          visible={sheet === 'settings'}
+          onClose={() => setSheet(null)}
+          state={state}
+          onSettings={setSettings}
+          onPlayer={setPlayer}
+        />
+        <HistorySheet
+          visible={sheet === 'history'}
+          onClose={() => setSheet(null)}
+          history={state.history}
+          players={state.players}
+          onClear={() => setState((s) => ({ ...s, history: [] }))}
+        />
+        <DiceSheet visible={sheet === 'dice'} onClose={() => setSheet(null)} />
+        <HelpSheet visible={sheet === 'help'} onClose={() => setSheet(null)} />
+      </SheetFlipContext.Provider>
     </View>
   );
 }

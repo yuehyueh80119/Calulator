@@ -1,5 +1,5 @@
-import { ReactNode } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ReactNode, createContext, useContext, useEffect, useState } from 'react';
+import { Animated, Easing, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Icon from './Icon';
 import { C } from '../theme';
@@ -12,14 +12,35 @@ interface Props {
   right?: ReactNode;
 }
 
-/** Bottom sheet used for settings, history, dice and help. */
+/** True when the sheet was opened from the top player's side: the sheet is then rotated to face them. */
+export const SheetFlipContext = createContext(false);
+
+/** Bottom sheet used for settings, history, dice and help. Faces whichever player opened it. */
 export default function Sheet({ visible, title, onClose, children, right }: Props) {
   const insets = useSafeAreaInsets();
+  const flipped = useContext(SheetFlipContext);
+  const [slide] = useState(() => new Animated.Value(0));
+
+  useEffect(() => {
+    if (!visible) return;
+    slide.setValue(0);
+    Animated.timing(slide, {
+      toValue: 1,
+      duration: 280,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: true,
+    }).start();
+  }, [visible, slide]);
+
+  // When rotated 180°, the sheet's "bottom" edge is the physical top of the screen.
+  const edgeInset = flipped ? insets.top : insets.bottom;
+  const translateY = slide.interpolate({ inputRange: [0, 1], outputRange: [400, 0] });
+
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <View style={styles.backdrop}>
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
+      <View style={[styles.backdrop, flipped && styles.flipped]}>
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
-        <View style={[styles.sheet, { paddingBottom: insets.bottom + 20 }]}>
+        <Animated.View style={[styles.sheet, { paddingBottom: edgeInset + 20, transform: [{ translateY }] }]}>
           <View style={styles.handle} />
           <View style={styles.header}>
             <Text style={styles.title}>{title}</Text>
@@ -32,7 +53,7 @@ export default function Sheet({ visible, title, onClose, children, right }: Prop
           </View>
           <View style={styles.rule} />
           <ScrollView contentContainerStyle={styles.body}>{children}</ScrollView>
-        </View>
+        </Animated.View>
       </View>
     </Modal>
   );
@@ -40,6 +61,7 @@ export default function Sheet({ visible, title, onClose, children, right }: Prop
 
 const styles = StyleSheet.create({
   backdrop: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(3,3,6,0.7)' },
+  flipped: { transform: [{ rotate: '180deg' }] },
   sheet: {
     backgroundColor: C.surface,
     borderTopLeftRadius: 28,
