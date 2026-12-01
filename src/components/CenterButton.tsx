@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Defs, LinearGradient, Line, Stop } from 'react-native-svg';
 import Icon from './Icon';
 import { C } from '../theme';
+import { useStrings } from '../i18n';
 
 interface Props {
   open: boolean;
@@ -11,6 +12,7 @@ interface Props {
 
 /** Centre button: a round gilded medallion (matches the app icon). Dark with ☰ when closed, gold with ✕ when open. */
 export default function CenterButton({ open, onPress, size = 66 }: Props) {
+  const t = useStrings();
   const s = size;
   const c = s / 2;
   const ticks = Array.from({ length: 24 }, (_, i) => {
@@ -20,7 +22,7 @@ export default function CenterButton({ open, onPress, size = 66 }: Props) {
     return { x1: c + r1 * Math.cos(a), y1: c + r1 * Math.sin(a), x2: c + r2 * Math.cos(a), y2: c + r2 * Math.sin(a) };
   });
   return (
-    <Pressable onPress={onPress} hitSlop={10} accessibilityRole="button" accessibilityLabel={open ? '關閉選單' : '開啟選單'}>
+    <Pressable onPress={onPress} hitSlop={10} accessibilityRole="button" accessibilityLabel={open ? t.closeMenu : t.openMenu}>
       {({ pressed }) => (
         <View style={{ width: s, height: s, transform: [{ scale: pressed ? 0.94 : 1 }] }}>
           <Svg width={s} height={s}>

@@ -37,6 +37,12 @@
           "resizeMode": "contain",
           "backgroundColor": "#08080B"
         }
+      ],
+      [
+        "expo-localization",
+        {
+          "supportedLocales": ["en", "zh-Hant"]
+        }
       ]
     ],
     "scheme": "lifesigil"

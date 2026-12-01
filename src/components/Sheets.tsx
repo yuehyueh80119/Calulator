@@ -3,6 +3,7 @@ import Sheet from './Sheet';
 import HandPicker from './HandPicker';
 import { GameState, HistoryEntry, Player, Settings } from '../types';
 import { C, ELEMENTS, FONT, alpha } from '../theme';
+import { isDefaultName, useStrings } from '../i18n';
 
 /* ---------- Settings ---------- */
 
@@ -15,10 +16,11 @@ interface SettingsProps {
 }
 
 export function SettingsSheet({ visible, onClose, state, onSettings, onPlayer }: SettingsProps) {
+  const t = useStrings();
   const { settings, players } = state;
   return (
-    <Sheet visible={visible} title="設定" onClose={onClose}>
-      <Text style={s.section}>計算方式</Text>
+    <Sheet visible={visible} title={t.settings} onClose={onClose}>
+      <Text style={s.section}>{t.countingMode}</Text>
       <View style={s.segment}>
         {(['damage', 'life'] as const).map((m) => (
           <Pressable
@@ -27,14 +29,14 @@ export function SettingsSheet({ visible, onClose, state, onSettings, onPlayer }:
             style={[s.segItem, settings.mode === m && s.segActive]}
           >
             <Text style={[s.segText, settings.mode === m && s.segTextActive]}>
-              {m === 'damage' ? '傷害累計' : '生命倒數'}
+              {m === 'damage' ? t.damageMode : t.lifeMode}
             </Text>
           </Pressable>
         ))}
       </View>
       {settings.mode === 'life' && (
         <View style={s.rowBetween}>
-          <Text style={s.label}>起始生命</Text>
+          <Text style={s.label}>{t.startLife}</Text>
           <View style={s.stepper}>
             <StepBtn label="−" onPress={() => onSettings({ startLife: Math.max(1, settings.startLife - 1) })} />
             <Text style={s.stepValue}>{settings.startLife}</Text>
@@ -42,16 +44,16 @@ export function SettingsSheet({ visible, onClose, state, onSettings, onPlayer }:
           </View>
         </View>
       )}
-      <Text style={s.hint}>變更計算方式或起始生命後，請按「重新開始」套用。</Text>
+      <Text style={s.hint}>{t.applyHint}</Text>
 
       {players.map((p, i) => (
         <View key={i} style={s.card}>
-          <Text style={s.section}>{i === 0 ? '上方玩家' : '下方玩家'}　·　屬性</Text>
+          <Text style={s.section}>{i === 0 ? t.topPlayer : t.bottomPlayer}　·　{t.element}</Text>
           <TextInput
-            value={p.name}
+            value={isDefaultName(p.name) ? '' : p.name}
             onChangeText={(name) => onPlayer(i, { name })}
             style={s.input}
-            placeholder="名稱"
+            placeholder={t.defaultName(i + 1)}
             placeholderTextColor={C.inkFaint}
             maxLength={16}
           />
@@ -68,7 +70,7 @@ export function SettingsSheet({ visible, onClose, state, onSettings, onPlayer }:
                   ]}
                 >
                   <View style={[s.swatchDot, { backgroundColor: e.color }]} />
-                  <Text style={[s.swatchText, active && { color: C.ink }]}>{e.name}</Text>
+                  <Text style={[s.swatchText, active && { color: C.ink }]}>{t.elements[e.key] ?? e.name}</Text>
                 </Pressable>
               );
             })}
@@ -77,11 +79,11 @@ export function SettingsSheet({ visible, onClose, state, onSettings, onPlayer }:
       ))}
 
       <View style={s.rowBetween}>
-        <Text style={s.label}>螢幕保持常亮</Text>
+        <Text style={s.label}>{t.keepAwake}</Text>
         <Switch trackColor={{ true: C.gold, false: C.surface2 }} thumbColor="#fff" value={settings.keepAwake} onValueChange={(keepAwake) => onSettings({ keepAwake })} />
       </View>
       <View style={s.rowBetween}>
-        <Text style={s.label}>觸覺回饋</Text>
+        <Text style={s.label}>{t.haptics}</Text>
         <Switch trackColor={{ true: C.gold, false: C.surface2 }} thumbColor="#fff" value={settings.haptics} onValueChange={(haptics) => onSettings({ haptics })} />
       </View>
     </Sheet>
@@ -111,24 +113,25 @@ export function HistorySheet({
   players: Player[];
   onClear: () => void;
 }) {
-  const fmt = (t: number) => {
-    const d = new Date(t);
+  const t = useStrings();
+  const fmt = (time: number) => {
+    const d = new Date(time);
     return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
   };
   return (
     <Sheet
       visible={visible}
-      title="紀錄"
+      title={t.history}
       onClose={onClose}
       right={
         history.length > 0 ? (
           <Pressable onPress={onClear}>
-            <Text style={s.link}>清除</Text>
+            <Text style={s.link}>{t.clear}</Text>
           </Pressable>
         ) : null
       }
     >
-      {history.length === 0 && <Text style={s.hint}>還沒有紀錄。</Text>}
+      {history.length === 0 && <Text style={s.hint}>{t.noHistory}</Text>}
       {[...history].reverse().map((h) => (
         <View key={h.id} style={s.historyRow}>
           <View
@@ -156,8 +159,9 @@ export function HandSheet({
   onClose: () => void;
   onLog?: (text: string) => void;
 }) {
+  const t = useStrings();
   return (
-    <Sheet visible={visible} title="隨機選手牌" onClose={onClose}>
+    <Sheet visible={visible} title={t.handTitle} onClose={onClose}>
       <HandPicker onResult={onLog} />
     </Sheet>
   );
@@ -166,16 +170,10 @@ export function HandSheet({
 /* ---------- Help ---------- */
 
 export function HelpSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
+  const t = useStrings();
   return (
-    <Sheet visible={visible} title="說明" onClose={onClose}>
-      <Text style={s.body}>
-        • 點數字左半邊 −1、右半邊 +1；按住不放會連續增減。{'\n'}
-        • 上方玩家的畫面是倒過來的，方便面對面遊玩。{'\n'}
-        • 數字旁出現的 +N / −N 是這一波的變化量，停手約 2 秒後會寫進「紀錄」。{'\n'}
-        • 預設為「傷害累計」：Grand Archive 的勇者是累積傷害，達到勇者生命值即落敗。也可以在設定改成生命倒數。{'\n'}
-        • 中間的圓形按鈕：外圈是重新開始、擲骰定先手；內圈是紀錄、設定、說明、復原。{'\n'}
-        • 角落的「選牌」：設定對手手牌張數與要選的張數（1–3），擲骰後會標出被選中的位置（由左至右編號）。
-      </Text>
+    <Sheet visible={visible} title={t.help} onClose={onClose}>
+      <Text style={s.body}>{t.helpLines.map((line) => `• ${line}`).join('\n')}</Text>
     </Sheet>
   );
 }

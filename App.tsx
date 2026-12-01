@@ -15,6 +15,7 @@ import { SheetFlipContext } from './src/components/Sheet';
 import { DEFAULT_STATE, loadState, saveState } from './src/storage';
 import { GameState, HistoryEntry, Player, Settings } from './src/types';
 import { C } from './src/theme';
+import { playerName, useStrings } from './src/i18n';
 
 const COMMIT_DELAY = 1800;
 const MAX_HISTORY = 300;
@@ -45,6 +46,9 @@ function KeepAwake() {
 function Main() {
   const [fontsLoaded, fontError] = useFonts({ Cinzel_500Medium, Cinzel_700Bold });
   const insets = useSafeAreaInsets();
+  const t = useStrings();
+  const tRef = useRef(t);
+  tRef.current = t;
   const [state, setState] = useState<GameState>(DEFAULT_STATE);
   const [loaded, setLoaded] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -113,7 +117,7 @@ function Main() {
           player: i,
           from: p.base,
           to: player.value,
-          text: `${player.name}  ${p.base} → ${player.value}（${diff > 0 ? '+' : ''}${diff}）`,
+          text: tRef.current.logChange(playerName(tRef.current, player.name, i), p.base, player.value, `${diff > 0 ? '+' : ''}${diff}`),
         });
       }
       setDeltas((d) => {
@@ -182,7 +186,7 @@ function Main() {
     setState((prev) => ({
       ...prev,
       players: prev.players.map((p) => ({ ...p, value: start, level: 0 })),
-      history: [...prev.history, { id: newId(), t: Date.now(), text: '—— 新對局 ——' }].slice(-MAX_HISTORY),
+      history: [...prev.history, { id: newId(), t: Date.now(), text: tRef.current.newGame }].slice(-MAX_HISTORY),
     }));
 
     // Rewind animation: both numbers count back to the start value, with a shimmer and a bounce.
@@ -236,8 +240,8 @@ function Main() {
         setRoll({ values: [a, b], settled: true, winner });
         if (stateRef.current.settings.haptics && Platform.OS !== 'web')
           Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-        const names = stateRef.current.players.map((p) => p.name);
-        pushHistory({ player: winner, text: `擲骰定先手：${names[0]} ${a} vs ${names[1]} ${b} → ${names[winner]} 先手` });
+        const names = stateRef.current.players.map((p, idx) => playerName(tRef.current, p.name, idx));
+        pushHistory({ player: winner, text: tRef.current.logRoll(names[0], a, names[1], b, names[winner]) });
       } else {
         setRoll((r) => (r ? { ...r, values: [d20(), d20()] } : r));
       }
@@ -251,7 +255,7 @@ function Main() {
     setSheet(name);
   };
 
-  const subtitle = state.settings.mode === 'damage' ? '傷 害' : '生 命';
+  const subtitle = state.settings.mode === 'damage' ? t.modeDamage : t.modeLife;
 
   if (!fontsLoaded && !fontError) return <View style={styles.root} />;
 
@@ -289,14 +293,14 @@ function Main() {
           {menuOpen && (
             <RadialMenu
               items={[
-                { label: '重新開始', onPress: restart },
-                { label: '擲骰定先手', onPress: rollFirst },
+                { label: t.restart, onPress: restart },
+                { label: t.rollFirst, onPress: rollFirst },
               ]}
               tools={[
-                { icon: 'history', label: '紀錄', onPress: (flipped) => openSheet('history', flipped) },
-                { icon: 'settings', label: '設定', onPress: (flipped) => openSheet('settings', flipped) },
-                { icon: 'help', label: '說明', onPress: (flipped) => openSheet('help', flipped) },
-                { icon: 'undo', label: '復原', onPress: undo },
+                { icon: 'history', label: t.history, onPress: (flipped) => openSheet('history', flipped) },
+                { icon: 'settings', label: t.settings, onPress: (flipped) => openSheet('settings', flipped) },
+                { icon: 'help', label: t.help, onPress: (flipped) => openSheet('help', flipped) },
+                { icon: 'undo', label: t.undo, onPress: undo },
               ]}
             />
           )}

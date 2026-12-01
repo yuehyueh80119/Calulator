@@ -8,8 +8,8 @@ const OLD_TOP_DEFAULT = ELEMENTS.find((e) => e.key === 'arcane')!.color;
 
 export const DEFAULT_STATE: GameState = {
   players: [
-    { name: '玩家 1', value: 0, level: 0, color: DEFAULT_COLORS[0] },
-    { name: '玩家 2', value: 0, level: 0, color: DEFAULT_COLORS[1] },
+    { name: '', value: 0, level: 0, color: DEFAULT_COLORS[0] },
+    { name: '', value: 0, level: 0, color: DEFAULT_COLORS[1] },
   ],
   settings: { mode: 'damage', startLife: 20, keepAwake: true, haptics: true },
   history: [],

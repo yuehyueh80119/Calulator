@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { LayoutChangeEvent, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { C, FONT } from '../theme';
+import { useStrings } from '../i18n';
 
 interface Props {
   id: string;
@@ -24,6 +25,7 @@ const SPARKS = makeSparks();
 
 /** Panel face shown while rolling for who goes first. The winner's side lights up in gold. */
 export default function RollFace({ id, value, winner, settled, flipped }: Props) {
+  const t = useStrings();
   const [size, setSize] = useState({ w: 300, h: 300 });
   const showWin = winner && settled;
   const fontSize = Math.min(size.h * 0.5, size.w * 0.45);
@@ -62,7 +64,7 @@ export default function RollFace({ id, value, winner, settled, flipped }: Props)
       <View style={[styles.frame, showWin && { borderColor: C.gold }]} pointerEvents="none" />
       <View style={styles.center}>
         <Text style={[styles.caption, { opacity: settled ? 1 : 0.5 }]}>
-          {settled ? (showWin ? '先 手' : '後 手') : 'D20'}
+          {settled ? (showWin ? t.first : t.second) : 'D20'}
         </Text>
         <Text
           allowFontScaling={false}

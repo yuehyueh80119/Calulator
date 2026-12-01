@@ -4,6 +4,7 @@ import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-nat
 import { Player } from '../types';
 import { C, FONT, alpha, shade } from '../theme';
 import Icon from './Icon';
+import { isDefaultName, useStrings } from '../i18n';
 
 interface Props {
   id: string;
@@ -22,8 +23,6 @@ interface Props {
 
 const HOLD_DELAY = 400;
 
-/** The placeholder names ("玩家 1", "玩家 2") are not shown on the board; custom names are. */
-const isDefaultName = (name: string) => /^\s*(玩家\s*\d+)?\s*$/.test(name);
 const HOLD_INTERVAL = 90;
 
 /** One half of the screen. Left side = −1, right side = +1 (from the owner's view). Hold to repeat. */
@@ -39,6 +38,7 @@ export default function PlayerPanel({
   displayValue,
   resetKey,
 }: Props) {
+  const t = useStrings();
   const [size, setSize] = useState({ w: 300, h: 300 });
   const [sweep] = useState(() => new Animated.Value(0));
   const [pulse] = useState(() => new Animated.Value(1));
@@ -138,9 +138,9 @@ export default function PlayerPanel({
             {player.name}
           </Text>
         )}
-        <Pressable onPress={onPickCards} style={styles.pick} hitSlop={10} accessibilityLabel="隨機選手牌">
+        <Pressable onPress={onPickCards} style={styles.pick} hitSlop={10} accessibilityLabel={t.pickCardsA11y}>
           <Icon name="cards" size={15} color={C.gold} />
-          <Text style={styles.pickText}>選牌</Text>
+          <Text style={styles.pickText}>{t.pickCards}</Text>
         </Pressable>
       </View>
 
@@ -150,6 +150,7 @@ export default function PlayerPanel({
 }
 
 function StepZone({ sign, onStep }: { sign: 1 | -1; onStep: (n: number) => void }) {
+  const t = useStrings();
   const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const interval = useRef<ReturnType<typeof setInterval> | null>(null);
   const repeated = useRef(false);
@@ -177,7 +178,7 @@ function StepZone({ sign, onStep }: { sign: 1 | -1; onStep: (n: number) => void 
       onPress={() => {
         if (!repeated.current) onStep(sign);
       }}
-      accessibilityLabel={sign > 0 ? '加一' : '減一'}
+      accessibilityLabel={sign > 0 ? t.plusOne : t.minusOne}
     >
       {({ pressed }) => (
         <View style={[styles.zoneInner, sign > 0 ? styles.zoneRight : styles.zoneLeft, pressed && styles.zonePressed]}>

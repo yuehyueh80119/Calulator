@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { LayoutChangeEvent, Pressable, StyleSheet, Text, View } from 'react-native';
 import { C, FONT } from '../theme';
+import { useStrings } from '../i18n';
 
 const MAX_HAND = 15;
 const PICK_OPTIONS = [1, 2, 3];
@@ -20,6 +21,7 @@ export function pickCards(size: number, count: number): number[] {
  * Cards are numbered left to right; chosen ones are lifted and gilded.
  */
 export default function HandPicker({ onResult }: { onResult?: (text: string) => void }) {
+  const t = useStrings();
   const [size, setSize] = useState(5);
   const [count, setCount] = useState(1);
   const [picked, setPicked] = useState<number[]>([]);
@@ -57,7 +59,7 @@ export default function HandPicker({ onResult }: { onResult?: (text: string) => 
       const final = pickCards(size, effectiveCount);
       setPicked(final);
       setRolling(false);
-      onResult?.(`手牌 ${size} 張中選 ${effectiveCount} 張 → 第 ${final.join('、')} 張`);
+      onResult?.(t.logHand(size, effectiveCount, final));
     }, 60);
   };
 
@@ -69,7 +71,7 @@ export default function HandPicker({ onResult }: { onResult?: (text: string) => 
   return (
     <View style={s.wrap}>
       <View style={s.row}>
-        <Text style={s.label}>手牌張數</Text>
+        <Text style={s.label}>{t.handSize}</Text>
         <View style={s.stepper}>
           <StepBtn label="−" onPress={() => changeSize(size - 1)} />
           <Text style={s.stepValue}>{size}</Text>
@@ -78,7 +80,7 @@ export default function HandPicker({ onResult }: { onResult?: (text: string) => 
       </View>
 
       <View style={s.row}>
-        <Text style={s.label}>要選幾張</Text>
+        <Text style={s.label}>{t.pickHowMany}</Text>
         <View style={s.segment}>
           {PICK_OPTIONS.map((n) => {
             const active = effectiveCount === n;
@@ -87,7 +89,7 @@ export default function HandPicker({ onResult }: { onResult?: (text: string) => 
               <Pressable
                 key={n}
                 disabled={disabled}
-                accessibilityLabel={`選 ${n} 張`}
+                accessibilityLabel={t.pickN(n)}
                 onPress={() => {
                   setCount(n);
                   setPicked([]);
@@ -123,16 +125,16 @@ export default function HandPicker({ onResult }: { onResult?: (text: string) => 
           })}
         </View>
         <Text style={s.result}>
-          {picked.length && !rolling ? `第 ${picked.join('、')} 張` : rolling ? '……' : '按下方按鈕抽選'}
+          {picked.length && !rolling ? t.pickedResult(picked) : rolling ? '……' : t.pickPrompt}
         </Text>
-        <Text style={s.hint}>由左至右編號（以手牌持有者展示的方向為準）</Text>
+        <Text style={s.hint}>{t.numberingHint}</Text>
       </View>
 
       <Pressable
         onPress={roll}
         style={({ pressed }) => [s.rollBtn, pressed && s.rollBtnPressed, rolling && { opacity: 0.6 }]}
       >
-        <Text style={s.rollText}>擲骰選 {effectiveCount} 張</Text>
+        <Text style={s.rollText}>{t.rollPick(effectiveCount)}</Text>
       </Pressable>
     </View>
   );

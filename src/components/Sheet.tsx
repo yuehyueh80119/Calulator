@@ -3,6 +3,7 @@ import { Animated, Easing, Modal, Pressable, ScrollView, StyleSheet, Text, View 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Icon from './Icon';
 import { C } from '../theme';
+import { useStrings } from '../i18n';
 
 interface Props {
   visible: boolean;
@@ -17,6 +18,7 @@ export const SheetFlipContext = createContext(false);
 
 /** Bottom sheet used for settings, history, dice and help. Faces whichever player opened it. */
 export default function Sheet({ visible, title, onClose, children, right }: Props) {
+  const t = useStrings();
   const insets = useSafeAreaInsets();
   const flipped = useContext(SheetFlipContext);
   const [slide] = useState(() => new Animated.Value(0));
@@ -53,7 +55,7 @@ export default function Sheet({ visible, title, onClose, children, right }: Prop
             <Text style={styles.title}>{title}</Text>
             <View style={styles.headerRight}>
               {right}
-              <Pressable onPress={onClose} hitSlop={10} style={styles.close} accessibilityLabel="關閉">
+              <Pressable onPress={onClose} hitSlop={10} style={styles.close} accessibilityLabel={t.close}>
                 <Icon name="close" size={16} color={C.inkDim} />
               </Pressable>
             </View>
