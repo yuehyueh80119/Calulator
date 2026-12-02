@@ -54,6 +54,12 @@
         "projectId": "6b39fa5b-4a3a-409c-83d5-656c80f6ad38"
       }
     },
-    "owner": "yueh801109"
+    "owner": "yueh801109",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/6b39fa5b-4a3a-409c-83d5-656c80f6ad38"
+    }
   }
 }
