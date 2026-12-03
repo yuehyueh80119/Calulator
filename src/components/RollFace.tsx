@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Animated, Easing, LayoutChangeEvent, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
-import { C, FONT } from '../theme';
+import { C, FONT, NUMERAL_METRICS } from '../theme';
 import { useStrings } from '../i18n';
 
 interface Props {
@@ -124,8 +124,17 @@ export default function RollFace({ id, value, winner, settled, flipped }: Props)
           allowFontScaling={false}
           style={[
             styles.value,
-            { fontSize, lineHeight: fontSize * 1.08, color: showWin ? '#FBEBC2' : settled ? C.inkDim : C.inkFaint },
-            showWin && { transform: [{ scale: breathe.interpolate({ inputRange: [0, 1], outputRange: [1, 1.04] }) }] },
+            {
+              fontSize,
+              // Natural line height (no clipping); pull the empty space above/below the digits in.
+              marginTop: Math.max(10, fontSize * 0.06) - fontSize * NUMERAL_METRICS.inset,
+              marginBottom: -fontSize * NUMERAL_METRICS.inset,
+              color: showWin ? '#FBEBC2' : settled ? C.inkDim : C.inkFaint,
+              transform: [
+                { translateY: fontSize * NUMERAL_METRICS.centerOffset },
+                { scale: showWin ? breathe.interpolate({ inputRange: [0, 1], outputRange: [1, 1.04] }) : 1 },
+              ],
+            },
           ]}
         >
           {value}

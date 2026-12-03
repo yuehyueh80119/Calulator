@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, LayoutChangeEvent, Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { Player } from '../types';
-import { C, FONT, alpha, shade } from '../theme';
+import { C, FONT, NUMERAL_METRICS, alpha, shade } from '../theme';
 import Icon from './Icon';
 import { useStrings } from '../i18n';
 
@@ -122,17 +122,20 @@ export default function PlayerPanel({
       <View style={styles.center} pointerEvents="none">
         <View style={styles.valueWrap}>
           {subtitle ? (
-            <View style={[styles.attach, styles.above, { marginBottom: Math.max(10, fontSize * 0.1) }]}>
+            <View style={[styles.attach, styles.above, { marginBottom: Math.max(12, fontSize * 0.08) - fontSize * NUMERAL_METRICS.inset }]}>
               <Text style={styles.subtitle}>{subtitle}</Text>
             </View>
           ) : null}
           <Animated.Text
-            style={[styles.value, { fontSize, lineHeight: fontSize * 1.08, transform: [{ scale: pulse }] }]}
+            style={[
+              styles.value,
+              { fontSize, transform: [{ translateY: fontSize * NUMERAL_METRICS.centerOffset }, { scale: pulse }] },
+            ]}
             allowFontScaling={false}
           >
             {shown}
           </Animated.Text>
-          <View style={[styles.attach, styles.below]}>
+          <View style={[styles.attach, styles.below, { marginTop: Math.max(8, fontSize * 0.05) - fontSize * NUMERAL_METRICS.inset }]}>
             <View style={[styles.deltaPill, { borderColor: alpha(accent, 0.6), opacity: delta !== 0 ? 1 : 0 }]}>
               <Text style={[styles.delta, { color: C.ink }]}>{delta > 0 ? `+${delta}` : delta || '0'}</Text>
             </View>

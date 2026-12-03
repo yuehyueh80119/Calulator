@@ -36,6 +36,16 @@ export const FONT = {
   numeralLight: 'Cinzel_500Medium',
 };
 
+/**
+ * Vertical metrics of Cinzel Bold digits, as fractions of the font size (from the font file:
+ * ascent 976, descent 372, digit height ~714 per 1000 units).
+ * Numerals are laid out with the font's natural line height (no `lineHeight`), which iOS would
+ * otherwise clip. In that box the digits sit high, so:
+ * - `centerOffset`: shift the text down by this much to put the digits on the box's centre;
+ * - `inset`: once shifted, the empty space between the box edge and the digits, top and bottom.
+ */
+export const NUMERAL_METRICS = { centerOffset: 0.048, inset: 0.31 };
+
 export function elementOf(color: string): Element {
   return ELEMENTS.find((e) => e.color === color) ?? ELEMENTS[0];
 }
