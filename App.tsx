@@ -117,7 +117,7 @@ function Main() {
           player: i,
           from: p.base,
           to: player.value,
-          text: tRef.current.logChange(playerName(tRef.current, player.name, i), p.base, player.value, `${diff > 0 ? '+' : ''}${diff}`),
+          text: tRef.current.logChange(playerName(tRef.current, i), p.base, player.value, `${diff > 0 ? '+' : ''}${diff}`),
         });
       }
       setDeltas((d) => {
@@ -240,7 +240,7 @@ function Main() {
         setRoll({ values: [a, b], settled: true, winner });
         if (stateRef.current.settings.haptics && Platform.OS !== 'web')
           Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-        const names = stateRef.current.players.map((p, idx) => playerName(tRef.current, p.name, idx));
+        const names = stateRef.current.players.map((_, idx) => playerName(tRef.current, idx));
         pushHistory({ player: winner, text: tRef.current.logRoll(names[0], a, names[1], b, names[winner]) });
       } else {
         setRoll((r) => (r ? { ...r, values: [d20(), d20()] } : r));

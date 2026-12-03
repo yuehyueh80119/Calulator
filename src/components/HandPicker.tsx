@@ -4,7 +4,7 @@ import { C, FONT } from '../theme';
 import { useStrings } from '../i18n';
 
 const MAX_HAND = 15;
-const PICK_OPTIONS = [1, 2, 3];
+const PICK_OPTIONS = [1, 2, 3, 4];
 
 /** Pick `count` distinct positions from 1..size (partial Fisher–Yates), sorted ascending. */
 export function pickCards(size: number, count: number): number[] {
@@ -17,7 +17,7 @@ export function pickCards(size: number, count: number): number[] {
 }
 
 /**
- * Randomly choose 1–3 cards from an opponent's hand.
+ * Randomly choose 1–4 cards from an opponent's hand.
  * Cards are numbered left to right; chosen ones are lifted and gilded.
  */
 export default function HandPicker({ onResult }: { onResult?: (text: string) => void }) {
@@ -124,7 +124,7 @@ export default function HandPicker({ onResult }: { onResult?: (text: string) => 
             );
           })}
         </View>
-        <Text style={s.result}>
+        <Text style={[s.result, picked.length >= 4 && s.resultLong]} numberOfLines={1} adjustsFontSizeToFit>
           {picked.length && !rolling ? t.pickedResult(picked) : rolling ? '……' : t.pickPrompt}
         </Text>
         <Text style={s.hint}>{t.numberingHint}</Text>
@@ -213,6 +213,7 @@ const s = StyleSheet.create({
   cardNum: { color: C.inkFaint, fontSize: 11, fontFamily: FONT.numeral },
   cardNumOn: { color: C.gold },
   result: { color: C.ink, fontSize: 26, fontWeight: '700', letterSpacing: 2, marginTop: 8 },
+  resultLong: { fontSize: 22, letterSpacing: 1 },
   hint: { color: C.inkFaint, fontSize: 12 },
   rollBtn: {
     borderRadius: 16,

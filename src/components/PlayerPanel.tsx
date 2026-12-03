@@ -4,7 +4,7 @@ import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-nat
 import { Player } from '../types';
 import { C, FONT, alpha, shade } from '../theme';
 import Icon from './Icon';
-import { isDefaultName, useStrings } from '../i18n';
+import { useStrings } from '../i18n';
 
 interface Props {
   id: string;
@@ -117,27 +117,31 @@ export default function PlayerPanel({
         <StepZone sign={1} onStep={onStep} />
       </View>
 
+      {/* The number sits on the panel's vertical centre, level with the − / + signs;
+          the caption and the change pill hang above and below it without shifting it. */}
       <View style={styles.center} pointerEvents="none">
-        {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
-        <Animated.Text
-          style={[styles.value, { fontSize, lineHeight: fontSize * 1.08, transform: [{ scale: pulse }] }]}
-          allowFontScaling={false}
-        >
-          {shown}
-        </Animated.Text>
-        <View style={[styles.deltaPill, { borderColor: alpha(accent, 0.6), opacity: delta !== 0 ? 1 : 0 }]}>
-          <Text style={[styles.delta, { color: C.ink }]}>{delta > 0 ? `+${delta}` : delta || '0'}</Text>
+        <View style={styles.valueWrap}>
+          {subtitle ? (
+            <View style={[styles.attach, styles.above, { marginBottom: Math.max(10, fontSize * 0.1) }]}>
+              <Text style={styles.subtitle}>{subtitle}</Text>
+            </View>
+          ) : null}
+          <Animated.Text
+            style={[styles.value, { fontSize, lineHeight: fontSize * 1.08, transform: [{ scale: pulse }] }]}
+            allowFontScaling={false}
+          >
+            {shown}
+          </Animated.Text>
+          <View style={[styles.attach, styles.below]}>
+            <View style={[styles.deltaPill, { borderColor: alpha(accent, 0.6), opacity: delta !== 0 ? 1 : 0 }]}>
+              <Text style={[styles.delta, { color: C.ink }]}>{delta > 0 ? `+${delta}` : delta || '0'}</Text>
+            </View>
+          </View>
         </View>
       </View>
 
       <View style={styles.topBar} pointerEvents="box-none">
-        {isDefaultName(player.name) ? (
-          <View />
-        ) : (
-          <Text style={styles.name} numberOfLines={1}>
-            {player.name}
-          </Text>
-        )}
+        <View />
         <Pressable onPress={onPickCards} style={styles.pick} hitSlop={10} accessibilityLabel={t.pickCardsA11y}>
           <Icon name="cards" size={15} color={C.gold} />
           <Text style={styles.pickText}>{t.pickCards}</Text>
@@ -206,6 +210,7 @@ const styles = StyleSheet.create({
   signBarV: { width: 2, height: 22 },
   center: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
   value: {
+    textAlign: 'center',
     fontFamily: FONT.numeral,
     color: C.ink,
     includeFontPadding: false,
@@ -213,7 +218,11 @@ const styles = StyleSheet.create({
     textShadowOffset: { width: 0, height: 4 },
     textShadowRadius: 18,
   },
-  subtitle: { fontSize: 12, fontWeight: '600', letterSpacing: 4, color: C.inkDim, marginBottom: 2 },
+  valueWrap: { alignSelf: 'stretch', alignItems: 'center' },
+  attach: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
+  above: { bottom: '100%' },
+  below: { top: '100%' },
+  subtitle: { fontSize: 12, fontWeight: '600', letterSpacing: 4, color: C.inkDim },
   deltaPill: {
     marginTop: 4,
     paddingHorizontal: 12,
@@ -232,7 +241,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  name: { fontSize: 14, fontWeight: '600', letterSpacing: 1.5, color: C.inkDim, flexShrink: 1 },
   pick: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -1,9 +1,9 @@
-import { Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import Sheet from './Sheet';
 import HandPicker from './HandPicker';
 import { GameState, HistoryEntry, Player, Settings } from '../types';
 import { C, ELEMENTS, FONT, alpha } from '../theme';
-import { isDefaultName, useStrings } from '../i18n';
+import { useStrings } from '../i18n';
 
 /* ---------- Settings ---------- */
 
@@ -49,14 +49,6 @@ export function SettingsSheet({ visible, onClose, state, onSettings, onPlayer }:
       {players.map((p, i) => (
         <View key={i} style={s.card}>
           <Text style={s.section}>{i === 0 ? t.topPlayer : t.bottomPlayer}　·　{t.element}</Text>
-          <TextInput
-            value={isDefaultName(p.name) ? '' : p.name}
-            onChangeText={(name) => onPlayer(i, { name })}
-            style={s.input}
-            placeholder={t.defaultName(i + 1)}
-            placeholderTextColor={C.inkFaint}
-            maxLength={16}
-          />
           <View style={s.swatches}>
             {ELEMENTS.map((e) => {
               const active = p.color === e.color;
@@ -64,13 +56,16 @@ export function SettingsSheet({ visible, onClose, state, onSettings, onPlayer }:
                 <Pressable
                   key={e.key}
                   onPress={() => onPlayer(i, { color: e.color })}
+                  accessibilityRole="button"
+                  accessibilityLabel={t.elements[e.key] ?? e.name}
+                  accessibilityState={{ selected: active }}
+                  hitSlop={4}
                   style={[
                     s.swatch,
                     { borderColor: active ? e.color : C.line, backgroundColor: active ? alpha(e.color, 0.18) : 'transparent' },
                   ]}
                 >
                   <View style={[s.swatchDot, { backgroundColor: e.color }]} />
-                  <Text style={[s.swatchText, active && { color: C.ink }]}>{t.elements[e.key] ?? e.name}</Text>
                 </Pressable>
               );
             })}
@@ -195,28 +190,16 @@ const s = StyleSheet.create({
   stepBtnText: { color: C.gold, fontSize: 20, fontWeight: '400' },
   stepValue: { color: C.ink, fontSize: 24, fontFamily: FONT.numeral, minWidth: 44, textAlign: 'center' },
   card: { backgroundColor: C.bg, borderRadius: 18, padding: 16, gap: 12, borderWidth: 1, borderColor: C.line },
-  input: {
-    backgroundColor: C.surface,
-    color: C.ink,
-    borderRadius: 12,
-    paddingHorizontal: 14,
-    paddingVertical: 11,
-    fontSize: 16,
-    borderWidth: 1,
-    borderColor: C.line,
-  },
-  swatches: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  swatches: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   swatch: {
-    flexDirection: 'row',
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 11,
-    paddingVertical: 7,
-    borderRadius: 16,
-    borderWidth: 1,
+    justifyContent: 'center',
+    borderWidth: 1.5,
   },
-  swatchDot: { width: 10, height: 10, borderRadius: 5 },
-  swatchText: { color: C.inkDim, fontSize: 14, fontWeight: '600' },
+  swatchDot: { width: 22, height: 22, borderRadius: 11 },
   historyRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 4 },
   dot: { width: 8, height: 8, borderRadius: 4 },
   historyText: { color: C.ink, fontSize: 15, flex: 1, lineHeight: 21 },

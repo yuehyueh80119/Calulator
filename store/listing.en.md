@@ -57,14 +57,14 @@ Life Sigil is a two-player life counter made for Grand Archive TCG players (unof
 • The winner's side lights up in gold, so it's clear who goes first
 
 ◆ Pick random cards
-• When an effect discards or picks cards at random, set the hand size and how many to pick (1–3)
+• When an effect discards or picks cards at random, set the hand size and how many to pick (1–4)
 • One roll marks the chosen positions, and the result goes into the log
 
 ◆ Thoughtful details
 • The centre menu opens toward both players, so each sees it the right way up
 • Every change is logged, and you can undo the last one
 • New Game rewinds both numbers to zero with a short animation
-• Eight element colors: Fire, Water, Wind, Arcane, Astra, Luxem, Umbra and Norm
+• Ten element colors: Fire, Water, Wind, Arcane, Astra, Luxem, Umbra, Norm, Crux and Exia
 • Keeps the screen on, with haptic feedback
 • Follows your phone's language: English or Traditional Chinese
 • Works fully offline. No sign-up, no ads, no data collected

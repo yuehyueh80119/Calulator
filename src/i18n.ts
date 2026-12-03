@@ -53,7 +53,7 @@ const zh = {
   keepAwake: '螢幕保持常亮',
   haptics: '觸覺回饋',
   defaultName: (n: number) => `玩家 ${n}`,
-  elements: { fire: '火', water: '水', wind: '風', arcane: '秘', astra: '星', luxem: '光', umbra: '影', norm: '無' } as Record<
+  elements: { fire: '火', water: '水', wind: '風', arcane: '秘', astra: '星', luxem: '光', umbra: '影', norm: '無', crux: 'Crux', exia: 'Exia' } as Record<
     string,
     string
   >,
@@ -76,7 +76,7 @@ const zh = {
     '數字旁出現的 +N / −N 是這一波的變化量，停手約 2 秒後會寫進「紀錄」。',
     '預設為「傷害累計」：Grand Archive 的勇者是累積傷害，達到勇者生命值即落敗。也可以在設定改成生命倒數。',
     '中間的圓形按鈕：外圈是重新開始、擲骰定先手；內圈是紀錄、設定、說明、復原。',
-    '角落的「選牌」：設定對手手牌張數與要選的張數（1–3），擲骰後會標出被選中的位置（由左至右編號）。',
+    '角落的「選牌」：設定對手手牌張數與要選的張數（1–4），擲骰後會標出被選中的位置（由左至右編號）。',
   ],
 };
 
@@ -122,6 +122,8 @@ const en: Strings = {
     arcane: 'Arcane',
     astra: 'Astra',
     luxem: 'Luxem',
+    crux: 'Crux',
+    exia: 'Exia',
     umbra: 'Umbra',
     norm: 'Norm',
   },
@@ -141,7 +143,7 @@ const en: Strings = {
     'The +N / −N next to a number is the current change. About 2 seconds after you stop, it is written to the Log.',
     'Damage mode is the default: Grand Archive champions take damage, and lose when it reaches their life. You can switch to counting life down in Settings.',
     'Centre button: the outer ring has New Game and Who’s First; the inner ring has Log, Settings, Help and Undo.',
-    'Pick (in the corner): set how many cards the opponent holds and how many to pick (1–3). The roll marks the chosen positions, numbered left to right.',
+    'Pick (in the corner): set how many cards the opponent holds and how many to pick (1–4). The roll marks the chosen positions, numbered left to right.',
   ],
 };
 
@@ -152,9 +154,5 @@ export function useStrings(): Strings {
   return STRINGS[pickLang(useLocales())];
 }
 
-/** Matches the placeholder names in any language ("玩家 1", "Player 2") and blank names. */
-export const isDefaultName = (name: string) => /^\s*((玩家|Player)\s*\d+)?\s*$/i.test(name);
-
-/** A player's name for history entries: custom names as typed, placeholders in the current language. */
-export const playerName = (t: Strings, name: string, index: number) =>
-  isDefaultName(name) ? t.defaultName(index + 1) : name;
+/** A player's name for history entries ("玩家 1", "Player 2"). Names aren't customisable. */
+export const playerName = (t: Strings, index: number) => t.defaultName(index + 1);
