@@ -14,8 +14,6 @@ export const ELEMENTS: Element[] = [
   { key: 'luxem', name: '光', color: '#F2E6C4' },
   { key: 'umbra', name: '影', color: '#C2477A' },
   { key: 'norm', name: '無', color: '#8E9AAF' },
-  { key: 'crux', name: 'Crux', color: '#E58BC4' },
-  { key: 'exia', name: 'Exia', color: '#C9302F' },
 ];
 
 export const DEFAULT_COLORS = [ELEMENTS[5].color, ELEMENTS[1].color]; // top: 光 Luxem, bottom: 水 Water

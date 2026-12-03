@@ -53,7 +53,7 @@ const zh = {
   keepAwake: '螢幕保持常亮',
   haptics: '觸覺回饋',
   defaultName: (n: number) => `玩家 ${n}`,
-  elements: { fire: '火', water: '水', wind: '風', arcane: '秘', astra: '星', luxem: '光', umbra: '影', norm: '無', crux: 'Crux', exia: 'Exia' } as Record<
+  elements: { fire: '火', water: '水', wind: '風', arcane: '秘', astra: '星', luxem: '光', umbra: '影', norm: '無' } as Record<
     string,
     string
   >,
@@ -122,8 +122,6 @@ const en: Strings = {
     arcane: 'Arcane',
     astra: 'Astra',
     luxem: 'Luxem',
-    crux: 'Crux',
-    exia: 'Exia',
     umbra: 'Umbra',
     norm: 'Norm',
   },
