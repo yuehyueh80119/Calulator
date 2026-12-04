@@ -12,28 +12,35 @@
   <p class="lang"><a href="../privacy.html" hreflang="zh-Hant" lang="zh-Hant">中文</a> · <span>English</span></p>
   <p class="kicker">PRIVACY POLICY</p>
   <h1>Privacy Policy</h1>
-  <p class="meta">Life Sigil · Effective December 1, 2026</p>
+  <p class="meta">Life Sigil · Effective December 5, 2026</p>
 
-  <p class="lead">In short: <strong>this app does not collect, transmit or share any of your data.</strong></p>
+  <p class="lead">In short: <strong>your game data stays on your phone.</strong> The only thing the app sends is a random install ID and update error details, to its update service when it checks for updates. No personal information is included.</p>
 
   <h2>What we collect</h2>
-  <p>Nothing. Life Sigil needs no account or sign-in, and never asks for your name, email, location, contacts, photos or any other personal information.</p>
+  <p>Life Sigil needs no account or sign-in, and never asks for your name, email, location, contacts, photos or any other personal information.</p>
+  <p>The app uses Expo's update service (EAS Update) to download small updates. Each time it checks for an update, it sends Expo:</p>
+  <ul>
+    <li><strong>An install ID</strong>: a random identifier generated on the device the first time the app runs. It is not derived from any hardware or account identifier. It is used to count update installs and to roll updates out gradually.</li>
+    <li><strong>Update error details</strong>: if an update fails to launch, the ID of the failed update and its error message, so the app can fall back to the previous version and we can fix the problem.</li>
+    <li>Technical details such as the app version and platform (iOS or Android). The server also sees your IP address when the app connects.</li>
+  </ul>
+  <p>This information is not linked to your identity and is not used for advertising or cross-app tracking. Expo handles it as a service provider, and it is sent over an encrypted connection (HTTPS).</p>
 
   <h2>Where your data is kept</h2>
   <p>So you can close the app and pick up where you left off, the following is saved <strong>only on your own device</strong>:</p>
   <ul>
     <li>The current life or damage totals</li>
-    <li>Player names and element colors you set</li>
+    <li>The element colors you chose</li>
     <li>Settings such as the counting mode and starting life</li>
     <li>The game log (life changes, dice rolls and card picks)</li>
   </ul>
   <p>None of this is uploaded to any server, and we cannot see it. You can clear the log from the app's Log screen, or delete the app to remove everything.</p>
 
   <h2>Network</h2>
-  <p>The app works fully offline and never connects to a server on its own.</p>
+  <p>Counting, dice rolls and card picks all work without a connection. When you are online, the app only connects to Expo's update service to check for a new version.</p>
 
   <h2>Third-party services</h2>
-  <p>There are no ads, no analytics or tracking tools, and no third-party sign-in.</p>
+  <p>Apart from Expo's update service described above, there are no ads, no analytics or tracking tools, and no third-party sign-in. See Expo's privacy policy at <a href="https://expo.dev/privacy">expo.dev/privacy</a>.</p>
 
   <h2>Device permissions</h2>
   <p>The app only uses:</p>
@@ -44,7 +51,7 @@
   <p>It does not use the camera, microphone, location, contacts or photo library.</p>
 
   <h2>Children's privacy</h2>
-  <p>Because the app collects no data at all, it collects no personal data from children either.</p>
+  <p>The app does not ask for or collect personal information from anyone, including children.</p>
 
   <h2>Changes to this policy</h2>
   <p>If a future version adds anything that affects privacy, we will update this policy first and change the effective date above.</p>

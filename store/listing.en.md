@@ -67,7 +67,7 @@ Life Sigil is a two-player life counter made for Grand Archive TCG players (unof
 • Eight element colors: Fire, Water, Wind, Arcane, Astra, Luxem, Umbra and Norm
 • Keeps the screen on, with haptic feedback
 • Follows your phone's language: English or Traditional Chinese
-• Works fully offline. No sign-up, no ads, no data collected
+• Works fully offline. No sign-up, no ads
 
 This app is an unofficial, fan-made tool. It is not affiliated with, endorsed by or sponsored by Grand Archive or its publisher.
 ```
@@ -82,7 +82,9 @@ life,counter,tracker,TCG,CCG,card,game,damage,health,dice,d20,roll,first,player,
 
 **Age rating**: answer "None" to every question; expected 4+
 
-**App Privacy**: Data Not Collected
+**App Privacy**: Data is collected; only the two types expo-updates sends when it checks for updates (per [Expo's guidance](https://docs.expo.dev/eas-update/store-privacy-declarations/)). Privacy labels are set once for the app, not per language; see [listing.md](listing.md).
+- Identifiers → Device ID: App Functionality, Analytics; not linked to the user; not used for tracking
+- Diagnostics → Crash Data: App Functionality; not linked to the user; not used for tracking
 
 **Other required fields** (App Store Connect sets the two URLs per language, so use the English pages here)
 - Privacy Policy URL: `https://yuehyueh80119.github.io/Calulator/en/privacy.html`
