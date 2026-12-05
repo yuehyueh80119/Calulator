@@ -46,6 +46,14 @@
             "zh-Hant"
           ]
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Life Sigil only reads the photo you pick, to use as a background. It stays on your device.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
       ]
     ],
     "scheme": "lifesigil",

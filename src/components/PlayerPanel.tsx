@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, LayoutChangeEvent, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, Image, LayoutChangeEvent, Pressable, StyleSheet, Text, View } from 'react-native';
+import { backgroundUri } from '../background';
 import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { Player } from '../types';
 import { C, FONT, NUMERAL_METRICS, alpha, shade } from '../theme';
@@ -68,11 +69,20 @@ export default function PlayerPanel({
       style={[styles.panel, { transform: flipped ? [{ rotate: '180deg' }] : [] }]}
       onLayout={(e: LayoutChangeEvent) => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
     >
+      {player.background ? (
+        <Image
+          source={{ uri: backgroundUri(player.background) }}
+          style={StyleSheet.absoluteFill}
+          resizeMode="cover"
+          accessibilityIgnoresInvertColors
+        />
+      ) : null}
       <Svg style={StyleSheet.absoluteFill} width="100%" height="100%">
         <Defs>
+          {/* Over a photo the element tint goes translucent, so the photo shows but the number stays readable. */}
           <LinearGradient id={`bg-${id}`} x1="0" y1="0" x2="0" y2="1">
-            <Stop offset="0" stopColor={shade(accent, 0.62)} />
-            <Stop offset="1" stopColor={shade(accent, 0.9)} />
+            <Stop offset="0" stopColor={shade(accent, 0.62)} stopOpacity={player.background ? 0.6 : 1} />
+            <Stop offset="1" stopColor={shade(accent, 0.9)} stopOpacity={player.background ? 0.8 : 1} />
           </LinearGradient>
           <RadialGradient id={`glow-${id}`} cx="50%" cy="54%" rx="55%" ry="45%">
             <Stop offset="0" stopColor={accent} stopOpacity={0.38} />

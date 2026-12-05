@@ -5,6 +5,8 @@ export interface Player {
   value: number;
   level: number; // Grand Archive champion level 0-3
   color: string;
+  /** File name of the player's background photo in the app's document folder. */
+  background?: string;
 }
 
 export interface HistoryEntry {

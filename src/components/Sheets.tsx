@@ -1,5 +1,6 @@
-import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
+import { Alert, Image, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import Sheet from './Sheet';
+import { backgroundUri, deleteBackground, pickBackground } from '../background';
 import HandPicker from './HandPicker';
 import { GameState, HistoryEntry, Player, Settings } from '../types';
 import { C, ELEMENTS, FONT, alpha } from '../theme';
@@ -18,6 +19,23 @@ interface SettingsProps {
 export function SettingsSheet({ visible, onClose, state, onSettings, onPlayer }: SettingsProps) {
   const t = useStrings();
   const { settings, players } = state;
+
+  const choosePhoto = async (i: number) => {
+    try {
+      const name = await pickBackground();
+      if (!name) return;
+      deleteBackground(players[i].background);
+      onPlayer(i, { background: name });
+    } catch {
+      Alert.alert(t.photoFailed);
+    }
+  };
+
+  const removePhoto = (i: number) => {
+    deleteBackground(players[i].background);
+    onPlayer(i, { background: undefined });
+  };
+
   return (
     <Sheet visible={visible} title={t.settings} onClose={onClose}>
       <Text style={s.section}>{t.countingMode}</Text>
@@ -69,6 +87,22 @@ export function SettingsSheet({ visible, onClose, state, onSettings, onPlayer }:
                 </Pressable>
               );
             })}
+          </View>
+          <Text style={s.subSection}>{t.background}</Text>
+          <View style={s.photoRow}>
+            {p.background ? (
+              <Image source={{ uri: backgroundUri(p.background) }} style={s.thumb} />
+            ) : (
+              <View style={[s.thumb, s.thumbEmpty]} />
+            )}
+            <Pressable onPress={() => choosePhoto(i)} style={s.photoBtn} accessibilityRole="button">
+              <Text style={s.photoBtnText}>{p.background ? t.changePhoto : t.choosePhoto}</Text>
+            </Pressable>
+            {p.background && (
+              <Pressable onPress={() => removePhoto(i)} hitSlop={8} accessibilityRole="button">
+                <Text style={s.link}>{t.removePhoto}</Text>
+              </Pressable>
+            )}
           </View>
         </View>
       ))}
@@ -200,6 +234,12 @@ const s = StyleSheet.create({
     borderWidth: 1.5,
   },
   swatchDot: { width: 22, height: 22, borderRadius: 11 },
+  subSection: { color: C.inkDim, fontSize: 11, fontWeight: '600', letterSpacing: 2, marginTop: 4 },
+  photoRow: { flexDirection: 'row', alignItems: 'center', gap: 14 },
+  thumb: { width: 64, height: 40, borderRadius: 8 },
+  thumbEmpty: { borderWidth: 1, borderColor: C.line, borderStyle: 'dashed' },
+  photoBtn: { paddingHorizontal: 14, paddingVertical: 9, borderRadius: 12, borderWidth: 1, borderColor: C.goldLine },
+  photoBtnText: { color: C.gold, fontSize: 14, fontWeight: '600', letterSpacing: 1 },
   historyRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 4 },
   dot: { width: 8, height: 8, borderRadius: 4 },
   historyText: { color: C.ink, fontSize: 15, flex: 1, lineHeight: 21 },
