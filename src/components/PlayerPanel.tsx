@@ -81,8 +81,8 @@ export default function PlayerPanel({
         <Defs>
           {/* Over a photo the element tint goes translucent, so the photo shows but the number stays readable. */}
           <LinearGradient id={`bg-${id}`} x1="0" y1="0" x2="0" y2="1">
-            <Stop offset="0" stopColor={shade(accent, 0.62)} stopOpacity={player.background ? 0.6 : 1} />
-            <Stop offset="1" stopColor={shade(accent, 0.9)} stopOpacity={player.background ? 0.8 : 1} />
+            <Stop offset="0" stopColor={shade(accent, 0.62)} stopOpacity={player.background ? 0.5 : 1} />
+            <Stop offset="1" stopColor={shade(accent, 0.9)} stopOpacity={player.background ? 0.7 : 1} />
           </LinearGradient>
           <RadialGradient id={`glow-${id}`} cx="50%" cy="54%" rx="55%" ry="45%">
             <Stop offset="0" stopColor={accent} stopOpacity={0.38} />
