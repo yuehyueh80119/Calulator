@@ -10,6 +10,8 @@ import { useStrings } from '../i18n';
 interface Props {
   id: string;
   player: Player;
+  /** Shown in the top-left corner ("玩家 1", "Player 2"). */
+  label: string;
   flipped: boolean;
   dimmed: boolean;
   delta: number;
@@ -30,6 +32,7 @@ const HOLD_INTERVAL = 90;
 export default function PlayerPanel({
   id,
   player,
+  label,
   flipped,
   dimmed,
   delta,
@@ -154,7 +157,9 @@ export default function PlayerPanel({
       </View>
 
       <View style={styles.topBar} pointerEvents="box-none">
-        <View />
+        <Text style={styles.name} numberOfLines={1}>
+          {label}
+        </Text>
         <Pressable onPress={onPickCards} style={styles.pick} hitSlop={10} accessibilityLabel={t.pickCardsA11y}>
           <Icon name="cards" size={15} color={C.gold} />
           <Text style={styles.pickText}>{t.pickCards}</Text>
@@ -264,6 +269,16 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: C.goldLine,
     backgroundColor: 'rgba(0,0,0,0.22)',
+  },
+  name: {
+    fontSize: 14,
+    fontWeight: '600',
+    letterSpacing: 1.5,
+    color: C.inkDim,
+    flexShrink: 1,
+    textShadowColor: 'rgba(0,0,0,0.5)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 4,
   },
   pickText: { fontSize: 13, fontWeight: '600', letterSpacing: 1.5, color: C.ink },
   sweep: { position: 'absolute', top: '-25%', height: '150%', left: 0 },

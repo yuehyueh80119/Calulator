@@ -162,5 +162,8 @@ export function useStrings(): Strings {
   return STRINGS[pickLang(useLocales())];
 }
 
-/** A player's name for history entries ("玩家 1", "Player 2"). Names aren't customisable. */
-export const playerName = (t: Strings, index: number) => t.defaultName(index + 1);
+/**
+ * A player's name on the board and in history ("玩家 1", "Player 2"). Names aren't customisable.
+ * The phone's owner sits at the bottom (index 1) and is Player 1; the opponent on top (index 0) is Player 2.
+ */
+export const playerName = (t: Strings, index: number) => t.defaultName(index === 1 ? 1 : 2);

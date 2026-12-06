@@ -241,7 +241,7 @@ function Main() {
         if (stateRef.current.settings.haptics && Platform.OS !== 'web')
           Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
         const names = stateRef.current.players.map((_, idx) => playerName(tRef.current, idx));
-        pushHistory({ player: winner, text: tRef.current.logRoll(names[0], a, names[1], b, names[winner]) });
+        pushHistory({ player: winner, text: tRef.current.logRoll(names[1], b, names[0], a, names[winner]) });
       } else {
         setRoll((r) => (r ? { ...r, values: [d20(), d20()] } : r));
       }
@@ -273,6 +273,7 @@ function Main() {
               <PlayerPanel
                 id={`p${i}`}
                 player={state.players[i]}
+                label={playerName(t, i)}
                 flipped={i === 0}
                 dimmed={menuOpen}
                 delta={deltas[i]}
