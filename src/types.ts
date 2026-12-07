@@ -7,6 +7,10 @@ export interface Player {
   color: string;
   /** File name of the player's background photo in the app's document folder. */
   background?: string;
+  /** Lay the element colour over the background photo. Off shows the photo's own colours. Defaults to on. */
+  photoTint?: boolean;
+  /** Counter tracked under the life number (指示物). Reset to 0 on a new game. */
+  counters?: number;
 }
 
 export interface HistoryEntry {

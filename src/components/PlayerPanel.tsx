@@ -18,6 +18,8 @@ interface Props {
   subtitle?: string;
   onStep: (amount: number) => void;
   onPickCards: () => void;
+  /** Adds n (±1) to the player's counters. */
+  onCounter: (n: number) => void;
   /** Value to show instead of player.value (used while the restart count-down animates). */
   displayValue?: number;
   /** Bumped on every restart to play the shimmer + bounce. */
@@ -39,6 +41,7 @@ export default function PlayerPanel({
   subtitle,
   onStep,
   onPickCards,
+  onCounter,
   displayValue,
   resetKey,
 }: Props) {
@@ -49,6 +52,9 @@ export default function PlayerPanel({
   const accent = player.color;
   const shown = displayValue ?? player.value;
   const digits = String(shown).length;
+  const photo = !!player.background;
+  /** With the tint off, a photo keeps its own colours under a light dark wash that keeps the number readable. */
+  const tinted = !photo || player.photoTint !== false;
 
   useEffect(() => {
     if (!resetKey) return;
@@ -84,8 +90,8 @@ export default function PlayerPanel({
         <Defs>
           {/* Over a photo the element tint goes translucent, so the photo shows but the number stays readable. */}
           <LinearGradient id={`bg-${id}`} x1="0" y1="0" x2="0" y2="1">
-            <Stop offset="0" stopColor={shade(accent, 0.62)} stopOpacity={player.background ? 0.5 : 1} />
-            <Stop offset="1" stopColor={shade(accent, 0.9)} stopOpacity={player.background ? 0.7 : 1} />
+            <Stop offset="0" stopColor={tinted ? shade(accent, 0.62) : '#000'} stopOpacity={!photo ? 1 : tinted ? 0.5 : 0.15} />
+            <Stop offset="1" stopColor={tinted ? shade(accent, 0.9) : '#000'} stopOpacity={!photo ? 1 : tinted ? 0.7 : 0.45} />
           </LinearGradient>
           <RadialGradient id={`glow-${id}`} cx="50%" cy="54%" rx="55%" ry="45%">
             <Stop offset="0" stopColor={accent} stopOpacity={0.38} />
@@ -93,7 +99,7 @@ export default function PlayerPanel({
           </RadialGradient>
         </Defs>
         <Rect x="0" y="0" width="100%" height="100%" fill={`url(#bg-${id})`} />
-        <Rect x="0" y="0" width="100%" height="100%" fill={`url(#glow-${id})`} />
+        {tinted && <Rect x="0" y="0" width="100%" height="100%" fill={`url(#glow-${id})`} />}
       </Svg>
       <View style={[styles.frame, { borderColor: alpha(accent, 0.35) }]} pointerEvents="none" />
 
@@ -163,6 +169,31 @@ export default function PlayerPanel({
         <Pressable onPress={onPickCards} style={styles.pick} hitSlop={10} accessibilityLabel={t.pickCardsA11y}>
           <Icon name="cards" size={15} color={C.gold} />
           <Text style={styles.pickText}>{t.pickCards}</Text>
+        </Pressable>
+      </View>
+
+      <View style={styles.counterBar} pointerEvents="box-none">
+        <Pressable
+          onPress={() => onCounter(-1)}
+          style={({ pressed }) => [styles.counterBtn, pressed && styles.counterBtnPressed]}
+          hitSlop={8}
+          accessibilityLabel={t.counterMinus}
+        >
+          <Text style={styles.counterSign}>−</Text>
+        </Pressable>
+        <View style={styles.counterValueWrap} pointerEvents="none">
+          <Text style={styles.counterLabel}>{t.counters}</Text>
+          <Text style={styles.counterValue} allowFontScaling={false}>
+            {player.counters ?? 0}
+          </Text>
+        </View>
+        <Pressable
+          onPress={() => onCounter(1)}
+          style={({ pressed }) => [styles.counterBtn, pressed && styles.counterBtnPressed]}
+          hitSlop={8}
+          accessibilityLabel={t.counterPlus}
+        >
+          <Text style={styles.counterSign}>+</Text>
         </Pressable>
       </View>
 
@@ -281,6 +312,39 @@ const styles = StyleSheet.create({
     textShadowRadius: 4,
   },
   pickText: { fontSize: 13, fontWeight: '600', letterSpacing: 1.5, color: C.ink },
+  counterBar: {
+    position: 'absolute',
+    bottom: 22,
+    left: 0,
+    right: 0,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 18,
+  },
+  counterBtn: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    borderWidth: 1,
+    borderColor: C.goldLine,
+    backgroundColor: 'rgba(0,0,0,0.25)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  counterBtnPressed: { backgroundColor: 'rgba(255,255,255,0.12)' },
+  counterSign: { fontSize: 20, lineHeight: 22, color: C.ink, fontWeight: '500' },
+  counterValueWrap: { alignItems: 'center', minWidth: 56 },
+  counterLabel: { fontSize: 10, fontWeight: '600', letterSpacing: 2, color: C.inkDim },
+  counterValue: {
+    fontFamily: FONT.numeral,
+    fontSize: 26,
+    color: C.ink,
+    includeFontPadding: false,
+    textShadowColor: 'rgba(0,0,0,0.5)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 4,
+  },
   sweep: { position: 'absolute', top: '-25%', height: '150%', left: 0 },
   dim: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(5,5,8,0.78)' },
 });

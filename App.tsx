@@ -169,6 +169,12 @@ function Main() {
   const setPlayer = (i: number, patch: Partial<Player>) =>
     setState((s) => ({ ...s, players: s.players.map((p, idx) => (idx === i ? { ...p, ...patch } : p)) }));
 
+  const addCounters = (i: number, n: number) =>
+    setState((s) => ({
+      ...s,
+      players: s.players.map((p, idx) => (idx === i ? { ...p, counters: Math.max(0, (p.counters ?? 0) + n) } : p)),
+    }));
+
   const setSettings = (patch: Partial<Settings>) => setState((s) => ({ ...s, settings: { ...s.settings, ...patch } }));
 
   const stopCountDown = () => {
@@ -185,7 +191,7 @@ function Main() {
     const from = s.players.map((p) => p.value) as [number, number];
     setState((prev) => ({
       ...prev,
-      players: prev.players.map((p) => ({ ...p, value: start, level: 0 })),
+      players: prev.players.map((p) => ({ ...p, value: start, level: 0, counters: 0 })),
       history: [...prev.history, { id: newId(), t: Date.now(), text: tRef.current.newGame }].slice(-MAX_HISTORY),
     }));
 
@@ -280,6 +286,7 @@ function Main() {
                 subtitle={subtitle}
                 onStep={(n) => step(i, n)}
                 onPickCards={() => openSheet('hand', i === 0)}
+                onCounter={(n) => addCounters(i, n)}
                 displayValue={countDown?.[i]}
                 resetKey={resetKey}
               />

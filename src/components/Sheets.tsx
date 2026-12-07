@@ -104,6 +104,17 @@ export function SettingsSheet({ visible, onClose, state, onSettings, onPlayer }:
               </Pressable>
             )}
           </View>
+          {p.background && (
+            <View style={s.rowBetween}>
+              <Text style={s.label}>{t.photoTint}</Text>
+              <Switch
+                trackColor={{ true: C.gold, false: C.surface2 }}
+                thumbColor="#fff"
+                value={p.photoTint !== false}
+                onValueChange={(photoTint) => onPlayer(i, { photoTint })}
+              />
+            </View>
+          )}
         </View>
       ))}
 

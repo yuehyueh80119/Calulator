@@ -20,6 +20,9 @@ const zh = {
   modeLife: '生 命',
   pickCards: '選牌',
   pickCardsA11y: '隨機選手牌',
+  counters: '指示物',
+  counterPlus: '指示物加一',
+  counterMinus: '指示物減一',
   plusOne: '加一',
   minusOne: '減一',
   openMenu: '開啟選單',
@@ -54,6 +57,7 @@ const zh = {
   choosePhoto: '選擇照片',
   changePhoto: '更換照片',
   removePhoto: '移除',
+  photoTint: '疊上屬性顏色',
   photoFailed: '無法讀取這張照片，請換一張試試。',
   keepAwake: '螢幕保持常亮',
   haptics: '觸覺回饋',
@@ -82,6 +86,7 @@ const zh = {
     '預設為「傷害累計」：Grand Archive 的勇者是累積傷害，達到勇者生命值即落敗。也可以在設定改成生命倒數。',
     '中間的圓形按鈕：外圈是重新開始、擲骰定先手；內圈是紀錄、設定、說明、復原。',
     '角落的「選牌」：設定對手手牌張數與要選的張數（1–4），擲骰後會標出被選中的位置（由左至右編號）。',
+    '下方的「指示物」用 − / + 記錄指示物數量，按「重新開始」會歸零。',
   ],
 };
 
@@ -92,6 +97,9 @@ const en: Strings = {
   modeLife: 'LIFE',
   pickCards: 'Pick',
   pickCardsA11y: 'Pick random cards',
+  counters: 'COUNTERS',
+  counterPlus: 'Add a counter',
+  counterMinus: 'Remove a counter',
   plusOne: 'Plus one',
   minusOne: 'Minus one',
   openMenu: 'Open menu',
@@ -121,6 +129,7 @@ const en: Strings = {
   choosePhoto: 'Choose photo',
   changePhoto: 'Change photo',
   removePhoto: 'Remove',
+  photoTint: 'Element colour tint',
   photoFailed: "Couldn't open that photo. Please try another one.",
   keepAwake: 'Keep screen on',
   haptics: 'Haptic feedback',
@@ -152,6 +161,7 @@ const en: Strings = {
     'Damage mode is the default: Grand Archive champions take damage, and lose when it reaches their life. You can switch to counting life down in Settings.',
     'Centre button: the outer ring has New Game and Who’s First; the inner ring has Log, Settings, Help and Undo.',
     'Pick (in the corner): set how many cards the opponent holds and how many to pick (1–4). The roll marks the chosen positions, numbered left to right.',
+    'Counters (at the bottom): use − / + to track counters. New Game resets them to 0.',
   ],
 };
 
