@@ -3,46 +3,174 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Life Sigil · 支援</title>
-<link rel="stylesheet" href="style.css">
+<title>Life Sigil－TCG 雙人計血器</title>
+<meta name="description" content="為 Grand Archive TCG 玩家打造的面對面雙人計血器：上方畫面自動倒轉、擲骰定先手、隨機選牌、指示物紀錄。免費、離線、無廣告。">
+<meta name="theme-color" content="#08080b">
+<meta property="og:title" content="Life Sigil－TCG 雙人計血器">
+<meta property="og:description" content="手機放桌子中間，兩人各看一半。擲骰定先手、隨機選牌、指示物紀錄。免費、離線、無廣告。">
+<meta property="og:image" content="https://yuehyueh80119.github.io/Calulator/img/zh-board.jpg">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="alternate" hreflang="en" href="en/">
+<link rel="alternate" hreflang="zh-Hant" href="./">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<main>
-  <p class="lang"><span>中文</span> · <a href="en/" hreflang="en" lang="en">English</a></p>
-  <header class="hero">
-    <img src="icon.png" alt="" width="112" height="112">
-    <div>
-      <p class="kicker">LIFE COUNTER</p>
-      <h1>Life Sigil</h1>
-      <p class="meta">為 Grand Archive TCG 玩家打造的面對面雙人計血器（非官方）</p>
+
+<div class="hero-bg">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="./"><img src="icon.png" alt="">Life Sigil</a>
+      <p class="lang"><span>中文</span> · <a href="en/" hreflang="en" lang="en">English</a></p>
+    </nav>
+    <header class="hero">
+      <div>
+        <p class="kicker">LIFE COUNTER</p>
+        <h1>面對面雙人計血<br>一眼看清</h1>
+        <p class="lead">為 Grand Archive TCG 玩家打造的計血器。手機放在桌子中間，上方畫面自動倒轉，兩人各看自己那一半，不用再拿紙筆。</p>
+        <div class="cta">
+          <a class="btn primary" href="https://apps.apple.com/app/id6842089210">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+            <span>App Store 下載<small>iPhone</small></span>
+          </a>
+          <a class="btn" href="#android">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+            <span>Android 下載<small>APK 安裝檔</small></span>
+          </a>
+        </div>
+        <p class="fine">免費 · 完全離線 · 不需註冊 · 沒有廣告</p>
+      </div>
+      <div class="phone"><img src="img/zh-board.jpg" alt="Life Sigil 主畫面：上下兩位玩家的傷害數字與指示物" width="660" height="1434"></div>
+    </header>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>功能</h2>
+    <p class="sub">打牌時需要的都在一個畫面裡。</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l-2 4 2 4M19 8l2 4-2 4"/></svg></div>
+        <h3>面對面雙人計血</h3>
+        <p>上方畫面自動倒轉。點左半邊 −1、右半邊 +1，按住不放連續增減，數字旁即時顯示這一波的變化量。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></div>
+        <h3>擲骰定先手</h3>
+        <p>兩邊各擲一顆 D20，平手自動重擲。贏家那一側亮起金色光芒，一眼就知道誰先攻。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="10" height="15" rx="2" transform="rotate(-10 8 12)"/><rect x="11" y="4" width="10" height="15" rx="2" transform="rotate(10 16 11)"/></svg></div>
+        <h3>隨機選牌</h3>
+        <p>對手手牌要隨機棄掉或選中幾張時，設定張數，擲一下就標出被選中的位置，結果自動記錄。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div>
+        <h3>指示物紀錄</h3>
+        <p>傷害數字下方另有一組指示物計數，− / + 調整，按「重新開始」自動歸零。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></div>
+        <h3>八種屬性配色與背景照片</h3>
+        <p>火、水、風、秘、星、光、影、無任你挑，也可以各自換上喜歡的照片當背景。</p>
+        <div class="dots" aria-hidden="true"><i style="background:#E8613C"></i><i style="background:#3F8CF0"></i><i style="background:#38C29A"></i><i style="background:#9C6BFF"></i><i style="background:#E2B85A"></i><i style="background:#F2E6C4"></i><i style="background:#C2477A"></i><i style="background:#8E9AAF"></i></div>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></div>
+        <h3>紀錄與復原</h3>
+        <p>每一次變化都有紀錄，按錯了隨時復原上一步。螢幕保持常亮，還有觸覺回饋。</p>
+      </div>
     </div>
-  </header>
+  </div>
+</section>
 
-  <h2>使用方式</h2>
-  <ul>
-    <li>點數字左半邊 −1、右半邊 +1；按住不放會連續增減。</li>
-    <li>上方玩家的畫面是倒過來的，手機放桌子中間，兩人各看一半。</li>
-    <li>預設是「傷害累計」（從 0 往上）。要改成「生命倒數」，到設定切換後按「重新開始」。</li>
-    <li>中間的圓形按鈕：外圈是「重新開始」「擲骰定先手」，內圈是「紀錄」「設定」「說明」「復原」。</li>
-    <li>角落的「選牌」：設定對手手牌張數與要選幾張（1–4），擲骰後標出被選中的位置。</li>
-  </ul>
+<section class="alt">
+  <div class="wrap">
+    <h2>畫面一覽</h2>
+    <p class="sub">中央選單上下對稱展開，兩位玩家都能正著看。</p>
+    <div class="shots">
+      <figure><img src="img/zh-board.jpg" alt="計血主畫面" loading="lazy" width="660" height="1434"><figcaption>計血主畫面</figcaption></figure>
+      <figure><img src="img/zh-menu.jpg" alt="中央選單" loading="lazy" width="660" height="1434"><figcaption>中央選單</figcaption></figure>
+      <figure><img src="img/zh-roll.jpg" alt="擲骰定先手" loading="lazy" width="660" height="1434"><figcaption>擲骰定先手</figcaption></figure>
+    </div>
+  </div>
+</section>
 
-  <h2>常見問題</h2>
-  <h3>不小心按錯了怎麼辦？</h3>
-  <p>打開中間選單按「復原」，會回到上一次的血量變化。</p>
-  <h3>選牌結果的「第幾張」要怎麼數？</h3>
-  <p>由左至右編號，以手牌持有者展示給對方看的方向為準。開打前兩人說好就好。</p>
-  <h3>要怎麼切換語言？</h3>
-  <p>App 會跟著手機的語言：手機設定中文就顯示繁體中文，其他語言顯示英文。iOS 和 Android 13 以上也可以在系統設定裡，單獨替 Life Sigil 選擇語言。</p>
-  <h3>資料會被上傳嗎？</h3>
-  <p>不會，所有資料都只存在你的手機裡。詳見<a href="privacy.html">隱私權政策</a>。</p>
+<section id="download">
+  <div class="wrap">
+    <h2>下載</h2>
+    <p class="sub">iPhone 和 Android 都能用，兩邊功能相同。</p>
+    <div class="download">
+      <div class="card">
+        <h3>iPhone</h3>
+        <p>從 App Store 免費下載，之後會自動更新。</p>
+        <a class="btn primary" href="https://apps.apple.com/app/id6842089210">前往 App Store</a>
+      </div>
+      <div class="card" id="android">
+        <h3>Android</h3>
+        <p>目前還沒上架 Google Play，先提供 APK 安裝檔。裝好之後，小更新會在 App 內自動下載。</p>
+        <a class="btn primary" href="https://expo.dev/artifacts/eas/tyVevVUpjxOdpkceUGEl6FyDk440oiUN7RbuDMaP52g.apk">下載 APK</a>
+        <ol class="steps">
+          <li>用手機下載後點開檔案。</li>
+          <li>第一次安裝時，系統會請你允許瀏覽器或檔案管理員「安裝不明應用程式」，允許即可。</li>
+          <li>如果出現「Play 安全防護無法辨識這個應用程式」，點「更多詳細資料」→「仍要安裝」。這是因為 App 不是從 Play 商店下載，不代表有問題。</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <h2>問題回報與建議</h2>
-  <p>遇到問題或有想要的功能，歡迎到 <a href="https://github.com/yuehyueh80119/Calulator/issues">GitHub Issues</a> 留言。</p>
+<section class="alt" id="support">
+  <div class="wrap">
+    <h2>使用說明與常見問題</h2>
+    <p class="sub">遇到問題或有想要的功能，歡迎到 <a href="https://github.com/yuehyueh80119/Calulator/issues">GitHub Issues</a> 留言。</p>
+    <details>
+      <summary>基本操作</summary>
+      <ul>
+        <li>點數字左半邊 −1、右半邊 +1；按住不放會連續增減。</li>
+        <li>預設是「傷害累計」（從 0 往上）。要改成「生命倒數」，到設定切換後按「重新開始」。</li>
+        <li>中間的圓形按鈕：外圈是「重新開始」「擲骰定先手」，內圈是「紀錄」「設定」「說明」「復原」。</li>
+        <li>下方的「指示物」用 − / + 記錄數量，按「重新開始」會歸零。</li>
+        <li>角落的「選牌」：設定對手手牌張數與要選幾張（1–4），擲骰後標出被選中的位置。</li>
+      </ul>
+    </details>
+    <details>
+      <summary>不小心按錯了怎麼辦？</summary>
+      <p>打開中間選單按「復原」，會回到上一次的變化。</p>
+    </details>
+    <details>
+      <summary>選牌結果的「第幾張」要怎麼數？</summary>
+      <p>由左至右編號，以手牌持有者展示給對方看的方向為準。開打前兩人說好就好。</p>
+    </details>
+    <details>
+      <summary>要怎麼換背景照片？</summary>
+      <p>到「設定」，在每位玩家的「背景照片」選一張照片。照片上預設會疊一層屬性顏色，想看原本的顏色，把「疊上屬性顏色」關掉就好。</p>
+    </details>
+    <details>
+      <summary>要怎麼切換語言？</summary>
+      <p>App 會跟著手機的語言：手機設定中文就顯示繁體中文，其他語言顯示英文。iOS 和 Android 13 以上也可以在系統設定裡，單獨替 Life Sigil 選擇語言。</p>
+    </details>
+    <details>
+      <summary>資料會被上傳嗎？</summary>
+      <p>不會，所有資料（包括背景照片）都只存在你的手機裡。詳見<a href="privacy.html">隱私權政策</a>。</p>
+    </details>
+  </div>
+</section>
 
-  <p class="note">本 App 為玩家自製的非官方工具，與 Grand Archive 及其發行商無任何關聯，亦未獲其授權或背書。</p>
-  <p class="back"><a href="privacy.html">隱私權政策 Privacy Policy</a></p>
-</main>
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="privacy.html">隱私權政策</a>
+      <a href="https://github.com/yuehyueh80119/Calulator/issues">問題回報</a>
+      <a href="en/" hreflang="en" lang="en">English</a>
+    </div>
+    <p>本 App 為玩家自製的非官方工具，與 Grand Archive 及其發行商無任何關聯，亦未獲其授權或背書。</p>
+  </div>
+</footer>
+
 </body>
 </html>

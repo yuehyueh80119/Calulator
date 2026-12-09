@@ -3,46 +3,174 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Life Sigil · Support</title>
-<link rel="stylesheet" href="../style.css">
+<title>Life Sigil: TCG Life Counter</title>
+<meta name="description" content="A face-to-face life counter for two, made for Grand Archive TCG players. The top half flips, a D20 decides who goes first, plus random card picks and counters. Free, offline, no ads.">
+<meta name="theme-color" content="#08080b">
+<meta property="og:title" content="Life Sigil: TCG Life Counter">
+<meta property="og:description" content="Put your phone in the middle of the table and each player reads their own half. Free, offline, no ads.">
+<meta property="og:image" content="https://yuehyueh80119.github.io/Calulator/img/en-board.jpg">
+<link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
 <link rel="alternate" hreflang="zh-Hant" href="../">
+<link rel="alternate" hreflang="en" href="./">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
 </head>
 <body>
-<main>
-  <p class="lang"><a href="../" hreflang="zh-Hant" lang="zh-Hant">中文</a> · <span>English</span></p>
-  <header class="hero">
-    <img src="../icon.png" alt="" width="112" height="112">
-    <div>
-      <p class="kicker">LIFE COUNTER</p>
-      <h1>Life Sigil</h1>
-      <p class="meta">A face-to-face life counter for two, made for Grand Archive TCG players (unofficial)</p>
+
+<div class="hero-bg">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="./"><img src="../icon.png" alt="">Life Sigil</a>
+      <p class="lang"><a href="../" hreflang="zh-Hant" lang="zh-Hant">中文</a> · <span>English</span></p>
+    </nav>
+    <header class="hero">
+      <div>
+        <p class="kicker">LIFE COUNTER</p>
+        <h1>Face to face.<br>Clear at a glance.</h1>
+        <p class="lead">A life counter for two, made for Grand Archive TCG players. Put your phone in the middle of the table: the top half flips, so each player reads their own side. No more pen and paper.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://apps.apple.com/app/id6842089210">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+            <span>Download on the App Store<small>iPhone</small></span>
+          </a>
+          <a class="btn" href="#android">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+            <span>Get it for Android<small>APK download</small></span>
+          </a>
+        </div>
+        <p class="fine">Free · Fully offline · No sign-up · No ads</p>
+      </div>
+      <div class="phone"><img src="../img/en-board.jpg" alt="Life Sigil main screen: both players' damage and counters" width="660" height="1434"></div>
+    </header>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Features</h2>
+    <p class="sub">Everything you need at the table, on one screen.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l-2 4 2 4M19 8l2 4-2 4"/></svg></div>
+        <h3>Face-to-face counting</h3>
+        <p>The top half flips. Tap the left half for −1 and the right half for +1, hold to keep counting, and see each exchange's change next to the number.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></div>
+        <h3>Roll for first player</h3>
+        <p>Each side rolls a D20 and ties re-roll. The winner's side lights up in gold, so it's clear who goes first.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="10" height="15" rx="2" transform="rotate(-10 8 12)"/><rect x="11" y="4" width="10" height="15" rx="2" transform="rotate(10 16 11)"/></svg></div>
+        <h3>Pick random cards</h3>
+        <p>When an effect discards or picks cards at random, set the hand size and roll. The chosen positions are marked and logged.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div>
+        <h3>Counters</h3>
+        <p>A separate counter under each player's number. Adjust with − / +; New Game resets it to 0.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></div>
+        <h3>Eight element colours and photos</h3>
+        <p>Fire, Water, Wind, Arcane, Astra, Luxem, Umbra and Norm. Each player can also set their own background photo.</p>
+        <div class="dots" aria-hidden="true"><i style="background:#E8613C"></i><i style="background:#3F8CF0"></i><i style="background:#38C29A"></i><i style="background:#9C6BFF"></i><i style="background:#E2B85A"></i><i style="background:#F2E6C4"></i><i style="background:#C2477A"></i><i style="background:#8E9AAF"></i></div>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></div>
+        <h3>Log and undo</h3>
+        <p>Every change is logged, and you can undo the last one. The screen stays on, with haptic feedback.</p>
+      </div>
     </div>
-  </header>
+  </div>
+</section>
 
-  <h2>How to use</h2>
-  <ul>
-    <li>Tap the left half of a number for −1 and the right half for +1. Hold to keep counting.</li>
-    <li>The top player's half is upside down: put the phone in the middle of the table and each player reads their own half.</li>
-    <li>It counts damage up from 0 by default. To count life down instead, switch in Settings, then tap New Game.</li>
-    <li>The round button in the middle opens the menu: New Game and Who's First on the outer ring; Log, Settings, Help and Undo on the inner ring.</li>
-    <li>Pick (in each player's corner): set how many cards the opponent holds and how many to pick (1–4), and one roll marks the chosen positions.</li>
-  </ul>
+<section class="alt">
+  <div class="wrap">
+    <h2>Screenshots</h2>
+    <p class="sub">The centre menu opens toward both players, so each sees it the right way up.</p>
+    <div class="shots">
+      <figure><img src="../img/en-board.jpg" alt="Main counter screen" loading="lazy" width="660" height="1434"><figcaption>Main screen</figcaption></figure>
+      <figure><img src="../img/en-menu.jpg" alt="Centre menu" loading="lazy" width="660" height="1434"><figcaption>Centre menu</figcaption></figure>
+      <figure><img src="../img/en-roll.jpg" alt="Roll for first player" loading="lazy" width="660" height="1434"><figcaption>Who goes first</figcaption></figure>
+    </div>
+  </div>
+</section>
 
-  <h2>FAQ</h2>
-  <h3>I tapped the wrong side. How do I fix it?</h3>
-  <p>Open the menu in the middle and tap Undo. It reverts the last life change.</p>
-  <h3>How are the picked cards numbered?</h3>
-  <p>Left to right, as the hand's owner holds the cards up to the other player. Agree on it before the game starts.</p>
-  <h3>How do I change the language?</h3>
-  <p>The app follows your phone's language: Traditional Chinese if it is set to Chinese, English otherwise. On iOS and Android 13 or later you can also pick a language for Life Sigil alone in the system settings, under the app's Language option.</p>
-  <h3>Is my data uploaded anywhere?</h3>
-  <p>No. Everything stays on your phone. See the <a href="privacy.html">Privacy Policy</a>.</p>
+<section id="download">
+  <div class="wrap">
+    <h2>Download</h2>
+    <p class="sub">Works on iPhone and Android, with the same features on both.</p>
+    <div class="download">
+      <div class="card">
+        <h3>iPhone</h3>
+        <p>Free on the App Store, with automatic updates.</p>
+        <a class="btn primary" href="https://apps.apple.com/app/id6842089210">Open the App Store</a>
+      </div>
+      <div class="card" id="android">
+        <h3>Android</h3>
+        <p>Not on Google Play yet, so for now you can install the APK. Once installed, small updates download inside the app.</p>
+        <a class="btn primary" href="https://expo.dev/artifacts/eas/tyVevVUpjxOdpkceUGEl6FyDk440oiUN7RbuDMaP52g.apk">Download APK</a>
+        <ol class="steps">
+          <li>Download it on your phone and open the file.</li>
+          <li>The first time, Android asks you to let your browser or file manager install unknown apps. Allow it.</li>
+          <li>If you see "Play Protect doesn't recognise this app", tap More details → Install anyway. This shows because the app isn't from the Play Store; it doesn't mean anything is wrong.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <h2>Bug reports and suggestions</h2>
-  <p>Found a problem or want a feature? Please open an issue at <a href="https://github.com/yuehyueh80119/Calulator/issues">GitHub Issues</a>.</p>
+<section class="alt" id="support">
+  <div class="wrap">
+    <h2>Help and FAQ</h2>
+    <p class="sub">Found a problem or want a feature? Please open an issue at <a href="https://github.com/yuehyueh80119/Calulator/issues">GitHub Issues</a>.</p>
+    <details>
+      <summary>How to use</summary>
+      <ul>
+        <li>Tap the left half of a number for −1 and the right half for +1. Hold to keep counting.</li>
+        <li>It counts damage up from 0 by default. To count life down instead, switch in Settings, then tap New Game.</li>
+        <li>The round button in the middle opens the menu: New Game and Who's First on the outer ring; Log, Settings, Help and Undo on the inner ring.</li>
+        <li>Counters (at the bottom): use − / + to track counters. New Game resets them to 0.</li>
+        <li>Pick (in each player's corner): set how many cards the opponent holds and how many to pick (1–4), and one roll marks the chosen positions.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>I tapped the wrong side. How do I fix it?</summary>
+      <p>Open the menu in the middle and tap Undo. It reverts the last change.</p>
+    </details>
+    <details>
+      <summary>How are the picked cards numbered?</summary>
+      <p>Left to right, as the hand's owner holds the cards up to the other player. Agree on it before the game starts.</p>
+    </details>
+    <details>
+      <summary>How do I set a background photo?</summary>
+      <p>Open Settings and choose a photo under each player's Background Photo. The element colour is tinted over the photo by default; turn off Element colour tint to see the photo's own colours.</p>
+    </details>
+    <details>
+      <summary>How do I change the language?</summary>
+      <p>The app follows your phone's language: Traditional Chinese if it is set to Chinese, English otherwise. On iOS and Android 13 or later you can also pick a language for Life Sigil alone in the system settings.</p>
+    </details>
+    <details>
+      <summary>Is my data uploaded anywhere?</summary>
+      <p>No. Everything, including background photos, stays on your phone. See the <a href="privacy.html">Privacy Policy</a>.</p>
+    </details>
+  </div>
+</section>
 
-  <p class="note">This app is an unofficial, fan-made tool. It is not affiliated with, endorsed by or sponsored by Grand Archive or its publisher.</p>
-  <p class="back"><a href="privacy.html">Privacy Policy</a></p>
-</main>
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="https://github.com/yuehyueh80119/Calulator/issues">Report a problem</a>
+      <a href="../" hreflang="zh-Hant" lang="zh-Hant">中文</a>
+    </div>
+    <p>This app is an unofficial, fan-made tool. It is not affiliated with, endorsed by or sponsored by Grand Archive or its publisher.</p>
+  </div>
+</footer>
+
 </body>
 </html>
