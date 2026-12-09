@@ -36,7 +36,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
             <span>Download on the App Store<small>iPhone</small></span>
           </a>
-          <a class="btn" href="#android">
+          <a class="btn" id="android-dl" href="https://expo.dev/artifacts/eas/tyVevVUpjxOdpkceUGEl6FyDk440oiUN7RbuDMaP52g.apk">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
             <span>Get it for Android<small>APK download</small></span>
           </a>
@@ -100,31 +100,8 @@
   </div>
 </section>
 
-<section id="download">
-  <div class="wrap">
-    <h2>Download</h2>
-    <p class="sub">Works on iPhone and Android, with the same features on both.</p>
-    <div class="download">
-      <div class="card">
-        <h3>iPhone</h3>
-        <p>Free on the App Store, with automatic updates.</p>
-        <a class="btn primary" href="https://apps.apple.com/app/id6842089210">Open the App Store</a>
-      </div>
-      <div class="card" id="android">
-        <h3>Android</h3>
-        <p>Not on Google Play yet, so for now you can install the APK. Once installed, small updates download inside the app.</p>
-        <a class="btn primary" href="https://expo.dev/artifacts/eas/tyVevVUpjxOdpkceUGEl6FyDk440oiUN7RbuDMaP52g.apk">Download APK</a>
-        <ol class="steps">
-          <li>Download it on your phone and open the file.</li>
-          <li>The first time, Android asks you to let your browser or file manager install unknown apps. Allow it.</li>
-          <li>If you see "Play Protect doesn't recognise this app", tap More details → Install anyway. This shows because the app isn't from the Play Store; it doesn't mean anything is wrong.</li>
-        </ol>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="alt" id="support">
+<section id="support">
   <div class="wrap">
     <h2 style="margin-bottom:24px">Help and FAQ</h2>
     <details>
@@ -169,6 +146,40 @@
     <p>This app is an unofficial, fan-made tool. It is not affiliated with, endorsed by or sponsored by Grand Archive or its publisher.</p>
   </div>
 </footer>
+
+<dialog id="android-dialog" aria-labelledby="android-dialog-title">
+  <form method="dialog">
+    <h3 id="android-dialog-title">Install on Android</h3>
+    <p>The Android version isn't on Google Play yet, so you'll download the APK directly. Your phone will show some prompts while installing. Here's what to do:</p>
+    <ol class="steps">
+      <li>Open the file once the download finishes.</li>
+      <li>The first time, Android asks you to let your browser or file manager install unknown apps. Allow it.</li>
+      <li>If you see "Play Protect doesn't recognise this app", tap More details → Install anyway. This shows because the app isn't from the Play Store; it doesn't mean anything is wrong.</li>
+    </ol>
+    <div class="dialog-actions">
+      <button class="btn" value="cancel">Cancel</button>
+      <button class="btn primary" value="ok">Download</button>
+    </div>
+  </form>
+</dialog>
+<script>
+  (function () {
+    var link = document.getElementById('android-dl');
+    var dialog = document.getElementById('android-dialog');
+    if (!link || !dialog || typeof dialog.showModal !== 'function') return;
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      dialog.returnValue = '';
+      dialog.showModal();
+    });
+    dialog.addEventListener('close', function () {
+      if (dialog.returnValue === 'ok') window.location.href = link.href;
+    });
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) dialog.close('cancel');
+    });
+  })();
+</script>
 
 </body>
 </html>

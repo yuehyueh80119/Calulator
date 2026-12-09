@@ -36,7 +36,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
             <span>App Store 下載<small>iPhone</small></span>
           </a>
-          <a class="btn" href="#android">
+          <a class="btn" id="android-dl" href="https://expo.dev/artifacts/eas/tyVevVUpjxOdpkceUGEl6FyDk440oiUN7RbuDMaP52g.apk">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
             <span>Android 下載<small>APK 安裝檔</small></span>
           </a>
@@ -100,31 +100,8 @@
   </div>
 </section>
 
-<section id="download">
-  <div class="wrap">
-    <h2>下載</h2>
-    <p class="sub">iPhone 和 Android 都能用，兩邊功能相同。</p>
-    <div class="download">
-      <div class="card">
-        <h3>iPhone</h3>
-        <p>從 App Store 免費下載，之後會自動更新。</p>
-        <a class="btn primary" href="https://apps.apple.com/app/id6842089210">前往 App Store</a>
-      </div>
-      <div class="card" id="android">
-        <h3>Android</h3>
-        <p>目前還沒上架 Google Play，先提供 APK 安裝檔。裝好之後，小更新會在 App 內自動下載。</p>
-        <a class="btn primary" href="https://expo.dev/artifacts/eas/tyVevVUpjxOdpkceUGEl6FyDk440oiUN7RbuDMaP52g.apk">下載 APK</a>
-        <ol class="steps">
-          <li>用手機下載後點開檔案。</li>
-          <li>第一次安裝時，系統會請你允許瀏覽器或檔案管理員「安裝不明應用程式」，允許即可。</li>
-          <li>如果出現「Play 安全防護無法辨識這個應用程式」，點「更多詳細資料」→「仍要安裝」。這是因為 App 不是從 Play 商店下載，不代表有問題。</li>
-        </ol>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="alt" id="support">
+<section id="support">
   <div class="wrap">
     <h2 style="margin-bottom:24px">使用說明與常見問題</h2>
     <details>
@@ -169,6 +146,40 @@
     <p>本 App 為玩家自製的非官方工具，與 Grand Archive 及其發行商無任何關聯，亦未獲其授權或背書。</p>
   </div>
 </footer>
+
+<dialog id="android-dialog" aria-labelledby="android-dialog-title">
+  <form method="dialog">
+    <h3 id="android-dialog-title">安裝 Android 版</h3>
+    <p>Android 版目前還沒上架 Google Play，所以是直接下載 APK 安裝檔。安裝時手機會跳出提醒，照下面做就好：</p>
+    <ol class="steps">
+      <li>下載完成後點開檔案。</li>
+      <li>第一次安裝時，系統會請你允許瀏覽器或檔案管理員「安裝不明應用程式」，允許即可。</li>
+      <li>如果出現「Play 安全防護無法辨識這個應用程式」，點「更多詳細資料」→「仍要安裝」。這是因為 App 不是從 Play 商店下載，不代表有問題。</li>
+    </ol>
+    <div class="dialog-actions">
+      <button class="btn" value="cancel">取消</button>
+      <button class="btn primary" value="ok">確定下載</button>
+    </div>
+  </form>
+</dialog>
+<script>
+  (function () {
+    var link = document.getElementById('android-dl');
+    var dialog = document.getElementById('android-dialog');
+    if (!link || !dialog || typeof dialog.showModal !== 'function') return;
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      dialog.returnValue = '';
+      dialog.showModal();
+    });
+    dialog.addEventListener('close', function () {
+      if (dialog.returnValue === 'ok') window.location.href = link.href;
+    });
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) dialog.close('cancel');
+    });
+  })();
+</script>
 
 </body>
 </html>
