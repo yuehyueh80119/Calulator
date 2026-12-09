@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- Share thumbnail (og:image) template. Render with scripts/og/render.sh. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background:
+      radial-gradient(55% 70% at 78% 35%, rgba(217, 188, 126, 0.16), transparent 70%),
+      radial-gradient(40% 50% at 12% 10%, rgba(63, 140, 240, 0.12), transparent 70%),
+      linear-gradient(135deg, #17140e 0%, #0b0a0c 55%, #060608 100%);
+    color: #f3eee4;
+    font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+  }
+  body.en { font-family: -apple-system, "Helvetica Neue", system-ui, sans-serif; }
+  .left { position: absolute; left: 84px; top: 0; bottom: 0; width: 560px; display: flex; flex-direction: column; justify-content: center; }
+  .icon { width: 116px; height: 116px; border-radius: 27px; box-shadow: 0 0 0 1px rgba(217,188,126,.35), 0 18px 40px rgba(0,0,0,.6); margin-bottom: 30px; }
+  h1 { font-family: "Cinzel", Georgia, serif; font-weight: 700; font-size: 76px; line-height: 1; letter-spacing: .02em;
+       background: linear-gradient(180deg, #f6e3b0, #c9a45e); -webkit-background-clip: text; color: transparent; margin-bottom: 18px; }
+  .sub { font-size: 30px; font-weight: 500; color: #f3eee4; margin-bottom: 30px; }
+  .tag { font-size: 25px; line-height: 1.55; color: rgba(243,238,228,.78); margin-bottom: 34px; }
+  .meta { font-size: 19px; color: rgba(243,238,228,.55); letter-spacing: .04em; }
+  .meta b { font-weight: 500; margin-right: 22px; }
+  .shot { position: absolute; width: 238px; text-align: center; }
+  .shot p { font-size: 21px; font-weight: 600; color: #f1dca8; margin-bottom: 14px; white-space: nowrap; }
+  .phone { padding: 6px; border-radius: 34px; background: #000;
+           box-shadow: 0 0 0 1px rgba(217,188,126,.45), 0 0 0 5px #16161c, 0 24px 60px rgba(0,0,0,.7); }
+  .phone img { display: block; width: 100%; border-radius: 28px; }
+  .s1 { left: 662px; top: 72px; }
+  .s2 { left: 930px; top: 34px; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <img class="icon" src="../../assets/icon.png" alt="">
+    <h1>Life Sigil</h1>
+    <p class="sub" data-zh="Grand Archive 雙人計血器" data-en="Life counter for Grand Archive"></p>
+    <p class="tag" data-zh="手機放桌子中間，<br>兩人各看自己那一半。" data-en="Put your phone in the middle —<br>each player reads their own half."></p>
+    <p class="meta" data-zh="<b>iOS · Android</b>免費、離線、無廣告" data-en="<b>iOS · Android</b>Free · Offline · No ads"></p>
+  </div>
+  <div class="shot s1">
+    <p data-zh="面對面計血，一眼看清" data-en="Face to face"></p>
+    <div class="phone"><img data-src="board"></div>
+  </div>
+  <div class="shot s2">
+    <p data-zh="擲骰定先手" data-en="Roll for first player"></p>
+    <div class="phone"><img data-src="roll"></div>
+  </div>
+<script>
+  var lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+  document.body.className = lang;
+  document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant';
+  document.querySelectorAll('[data-' + lang + ']').forEach(function (el) { el.innerHTML = el.getAttribute('data-' + lang); });
+  document.querySelectorAll('img[data-src]').forEach(function (el) { el.src = '../../docs/img/' + lang + '-' + el.getAttribute('data-src') + '.jpg'; });
+</script>
+</body>
+</html>
